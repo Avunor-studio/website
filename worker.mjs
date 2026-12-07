@@ -37,9 +37,23 @@ export default {
       }
     }
     if (!['GET', 'HEAD'].includes(request.method)) return new Response('Method not allowed', { status: 405 });
-    const asset = ASSETS[url.pathname === '/' ? '/index.html' : url.pathname];
+
+    // Content negotiation: serve compact Markdown on `/` when an AI agent asks for text/markdown
+    const accept = request.headers.get('Accept') || '';
+    const wantsMarkdown = url.pathname === '/' && accept.includes('text/markdown') && !accept.includes('text/html');
+    const assetKey = wantsMarkdown ? '/services.md' : (url.pathname === '/' ? '/index.html' : url.pathname);
+    const asset = ASSETS[assetKey];
     if (!asset) return new Response('Not found', { status: 404 });
+
     const body = asset.encoding === 'base64' ? Uint8Array.from(atob(asset.body), char => char.charCodeAt(0)) : asset.body;
-    return new Response(request.method === 'HEAD' ? null : body, { headers: { 'Content-Type': asset.type, 'X-Content-Type-Options': 'nosniff' } });
+    const headers = {
+      'Content-Type': asset.type,
+      'X-Content-Type-Options': 'nosniff',
+    };
+    if (url.pathname === '/') headers['Vary'] = 'Accept';
+    if (asset.type.startsWith('text/html')) {
+      headers['Link'] = '</llms.txt>; rel="alternate"; type="text/plain", </services.md>; rel="alternate"; type="text/markdown", </.well-known/ai-catalog.json>; rel="ai-catalog"';
+    }
+    return new Response(request.method === 'HEAD' ? null : body, { headers });
   }
 };

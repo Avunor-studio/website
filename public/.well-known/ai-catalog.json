@@ -1,0 +1,51 @@
+{
+  "schema_version": "0.1",
+  "name": "AVUNOR Studio",
+  "url": "https://www.avunorstudio.store/",
+  "description": "Custom website development, mobile app development, and SaaS development studio serving clients worldwide.",
+  "updated": "2026-12-07",
+  "contact": {
+    "email": "avunorstudio@gmail.com",
+    "telephone": "+919442041516"
+  },
+  "resources": [
+    {
+      "type": "llms-txt",
+      "url": "https://www.avunorstudio.store/llms.txt",
+      "media_type": "text/plain"
+    },
+    {
+      "type": "llms-full-txt",
+      "url": "https://www.avunorstudio.store/llms-full.txt",
+      "media_type": "text/plain"
+    },
+    {
+      "type": "markdown-mirror",
+      "url": "https://www.avunorstudio.store/services.md",
+      "media_type": "text/markdown"
+    },
+    {
+      "type": "sitemap",
+      "url": "https://www.avunorstudio.store/sitemap.xml",
+      "media_type": "application/xml"
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.avunorstudio.store/",
+      "media_type": "text/html"
+    },
+    {
+      "url": "https://www.avunorstudio.store/website-development.html",
+      "media_type": "text/html"
+    },
+    {
+      "url": "https://www.avunorstudio.store/mobile-app-development.html",
+      "media_type": "text/html"
+    },
+    {
+      "url": "https://www.avunorstudio.store/saas-development.html",
+      "media_type": "text/html"
+    }
+  ]
+}

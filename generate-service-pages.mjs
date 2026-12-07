@@ -1,32 +1,60 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
+
 const origin = 'https://www.avunorstudio.store';
+const lastmod = '2026-12-07';
 let home = readFileSync('public/index.html', 'utf8');
-const escape = text => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
-// Render real contact details into HTML as well as the interactive contact panel.
+const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
+
+// Render real contact details into static HTML from public/config.js
 const configuration = { window: {} };
 runInNewContext(readFileSync('public/config.js', 'utf8'), configuration);
-const business = configuration.window.AVUNOR_CONTACT;
+const business = configuration.window.AVUNOR_CONTACT || {};
 const contactLinks = [];
-if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(business.email || '')) contactLinks.push(`<a class="button" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=${encodeURIComponent(business.email)}" target="_blank" rel="noopener noreferrer" aria-label="Email ${escape(business.email)} via Gmail (opens in a new tab)">${escape(business.email)} ↗</a>`);
+if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(business.email || '')) {
+  contactLinks.push(
+    `<a class="button button-inverted" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=${encodeURIComponent(business.email)}" target="_blank" rel="noopener noreferrer" aria-label="Email ${escape(business.email)} via Gmail (opens in a new tab)">Email ${escape(business.email)}</a>`
+  );
+}
 const phone = (business.whatsapp || '').replace(/[\s+()-]/g, '');
-if (/^[1-9]\d{6,14}$/.test(phone)) contactLinks.push(`<a class="button" href="https://wa.me/${phone}">WhatsApp ${escape(business.whatsapp)} ↗</a>`);
-if (contactLinks.length) home = home.replace(/<div id="contact-links">[\s\S]*?<\/div>/, `<div id="contact-links">${contactLinks.join('')}</div>`);
+if (/^[1-9]\d{6,14}$/.test(phone)) {
+  contactLinks.push(
+    `<a class="button button-inverted-outline" href="https://wa.me/${phone}">WhatsApp ${escape(business.whatsapp)}</a>`
+  );
+}
+if (contactLinks.length) {
+  home = home.replace(/<div id="contact-links">[\s\S]*?<\/div>/, `<div id="contact-links">${contactLinks.join('')}</div>`);
+}
 writeFileSync('public/index.html', home);
+
+const monolithMarkup = home.match(/<div class="monolith-stage"[\s\S]*?<\/div>\s*<\/div>\s*<\/div>\s*<\/div>/)?.[0];
+const stageStart = home.indexOf('<div class="monolith-stage"');
+const factsStart = home.indexOf('<dl class="hero-facts"');
+let heroStageHtml = '';
+if (stageStart !== -1 && factsStart !== -1) {
+  // Extract the monolith-stage block cleanly
+  const slice = home.slice(stageStart, factsStart).trim();
+  // Remove trailing closing </div> of .hero-grid
+  heroStageHtml = slice.replace(/<\/div>\s*$/, '').trim();
+}
+
 const pages = [
   {
-    file: 'website-development.html', name: 'Website development', title: 'Website Development Services | AVUNOR',
+    file: 'website-development.html',
+    pillar: 'web',
+    name: 'Website development',
+    title: 'Website Development Services | AVUNOR',
     description: 'Custom website development for startups and businesses worldwide. AVUNOR creates responsive business websites and landing pages. Discuss your project.',
-    headline: 'Website development.<br>A clearer digital presence.',
-    intro: 'A business website should help visitors understand what you do and take the next step. AVUNOR designs and develops responsive websites and landing pages for startups and businesses worldwide.',
-    section: 'Give your business a home online.',
-    explanation: 'We start with your audience and the questions they need answered. That direction shapes the page structure, content, navigation, and calls to action, whether you are launching your first website or replacing an existing one.',
+    headline: 'Website development for a clearer digital presence.',
+    intro: 'A business website should help visitors understand what you do and take the next step. AVUNOR designs and develops responsive websites, storefronts, and landing pages for startups and businesses worldwide.',
+    section: 'Give your business a fast, clear home online.',
+    explanation: 'We start with your audience and the questions they need answered. That direction shapes the page structure, content hierarchy, semantic HTML, navigation, and calls to action, whether you are launching your first website or replacing an existing one.',
     offerings: [
-      ['Business websites', 'Introduce your business, explain your services, and make contact details easy to find. We organise the essential information into clear pages and sections so visitors can understand your offer.'],
+      ['Business websites', 'Introduce your business, explain your services, and make contact details easy to find. We organise the essential information into clear pages and sections so visitors and search engines understand your offer immediately.'],
       ['Landing pages', 'Present a product, campaign, or service with a focused message and a clear next step. Content and layout are shaped around the enquiry or action you want visitors to take.'],
-      ['Responsive development', 'Build layouts that adapt across phones, tablets, laptops, and monitors. Navigation, text, images, and forms are checked at relevant screen sizes before launch.'],
+      ['Responsive development', 'Build layouts that adapt cleanly across phones, tablets, laptops, and desktop monitors. Navigation, typography, images, and forms are checked across screen sizes before launch.'],
     ],
-    preparation: 'Share your business goals, audience, existing website if you have one, brand assets, required pages, and examples of designs you like. We use that information to agree on the scope and identify content that needs to be prepared.',
+    preparation: 'Share your business goals, target audience, existing website if you have one, brand assets, required pages, and reference sites you like. We use that brief to agree on the scope, milestones, and required content before engineering starts.',
     faqs: [
       ['Can you work with customers worldwide?', 'Yes. AVUNOR offers website development to customers worldwide. Communication arrangements and delivery milestones are agreed when the project is scoped.'],
       ['Can you redesign an existing website?', 'We can discuss a redesign around your current content, business needs, and the problems you want to solve. Share the current URL and the changes you have in mind.'],
@@ -35,18 +63,21 @@ const pages = [
     ],
   },
   {
-    file: 'mobile-app-development.html', name: 'Mobile app development', title: 'Mobile App Development Services | AVUNOR',
+    file: 'mobile-app-development.html',
+    pillar: 'mobile',
+    name: 'Mobile app development',
+    title: 'Mobile App Development Services | AVUNOR',
     description: 'Mobile app development for startups and businesses worldwide. Plan, design, and build iOS and Android app experiences with AVUNOR. Discuss your idea.',
-    headline: 'Mobile app development.<br>Useful, from the first tap.',
-    intro: 'Turn a service or product idea into an app experience people can understand and use. AVUNOR offers mobile app design and development for startups and businesses serving customers worldwide.',
+    headline: 'Mobile app development, useful from the first tap.',
+    intro: 'Turn a service or product idea into an app experience people understand immediately. AVUNOR offers mobile app design and development for startups and businesses serving customers worldwide.',
     section: 'Start with the journey your users need.',
-    explanation: 'An app begins with a clear purpose: who it helps, what they need to do, and why mobile is the right place for that task. We map the essential journeys before defining screens and development scope.',
+    explanation: 'An app begins with a clear purpose: who it helps, what they need to complete, and why mobile is the right place for that task. We map the essential journeys before defining screens and development scope.',
     offerings: [
       ['iOS and Android experiences', 'Define the platforms your audience uses and plan a consistent experience around them. The development approach is selected during scoping based on the app’s requirements and constraints.'],
       ['Booking and service apps', 'Plan journeys such as discovering a service, choosing a time, and managing a booking. We identify the screens, information, and business rules needed for the agreed workflow.'],
       ['Product design and development', 'Connect interface design with the functionality behind it. We work through screen flows, interactions, and required integrations, then build and test the agreed version of the app.'],
     ],
-    preparation: 'Bring a description of the problem, your intended users, target platforms, essential features, and any existing systems the app must connect to. If you have sketches or a prototype, those can help clarify the first version.',
+    preparation: 'Bring a description of the problem, your intended users, target platforms, essential features, and any existing systems the app must connect to. Sketches or an early prototype help clarify the first release.',
     faqs: [
       ['Can we start with a smaller first version?', 'Yes. We can define an initial version around the core user journey, separating essential features from ideas that can be considered after launch.'],
       ['Do you plan for both iOS and Android?', 'We discuss the platforms your customers need during discovery. The project scope defines which platforms are included and how the app will be developed for them.'],
@@ -55,16 +86,19 @@ const pages = [
     ],
   },
   {
-    file: 'saas-development.html', name: 'SaaS development', title: 'SaaS Development Services | AVUNOR',
+    file: 'saas-development.html',
+    pillar: 'saas',
+    name: 'SaaS development',
+    title: 'SaaS Development Services | AVUNOR',
     description: 'SaaS development for startups and businesses worldwide. AVUNOR helps shape MVPs, dashboards, and business tools around real workflows. Discuss your product.',
-    headline: 'SaaS development.<br>Make complex work simpler.',
+    headline: 'SaaS development that makes complex work simpler.',
     intro: 'Build software around a problem worth solving. AVUNOR offers SaaS product design and development for startups and businesses worldwide, from an initial MVP to dashboards and focused business tools.',
     section: 'Define the product before expanding it.',
-    explanation: 'A useful SaaS product connects customer needs with clear workflows and business rules. We help shape the first release around the work users need to complete, rather than an unbounded feature list.',
+    explanation: 'A useful SaaS product connects customer needs with clear workflows and business rules. We help shape the first release around the work users need to complete rather than an unbounded feature list.',
     offerings: [
       ['MVP development', 'Identify the core customer problem and the smallest useful product scope. We turn those priorities into interface flows and an agreed implementation plan for the first release.'],
-      ['Dashboards and business tools', 'Organise the information and actions users need in one interface. A dashboard can help people understand activity and take the next step within the workflows defined for your product.'],
-      ['Product iteration', 'Use feedback from an existing version to decide what to improve next. We discuss usability issues, workflow changes, and additional features before defining the next development scope.'],
+      ['Dashboards and business tools', 'Organise the information and actions users need in one interface. A dashboard helps people understand activity and take the next step within the workflows defined for your product.'],
+      ['Product iteration', 'Use feedback from an existing version to decide what to improve next. We review usability issues, workflow changes, and additional features before defining the next development scope.'],
     ],
     preparation: 'Share the customer problem, intended users, essential workflows, business rules, and any existing product or prototype. Requirements for data, user access, and integrations should be discussed early so the scope is clear.',
     faqs: [
@@ -75,11 +109,14 @@ const pages = [
     ],
   },
 ];
+
 const contact = home.match(/<section id="contact"[\s\S]*?<\/section>/)?.[0];
 if (!contact) throw new Error('Missing shared contact section');
+
 for (const page of pages) {
   const url = origin + '/' + page.file;
-  let html = home.replace(/<title>[\s\S]*?<\/title>/, `<title>${escape(page.title)}</title>`)
+  let html = home
+    .replace(/<title>[\s\S]*?<\/title>/, `<title>${escape(page.title)}</title>`)
     .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${escape(page.description)}">`)
     .replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${url}">`)
     .replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${escape(page.title)}">`)
@@ -87,12 +124,36 @@ for (const page of pages) {
     .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${url}">`)
     .replace(/<meta name="twitter:title" content="[^"]*">/, `<meta name="twitter:title" content="${escape(page.title)}">`)
     .replace(/<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="${escape(page.description)}">`)
-    .replace('<script src="reviews.js" defer></script>', '');
+    .replace(/\s*<script src="reviews\.js" defer><\/script>/, '');
+
   const graph = JSON.parse(home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
-  const webPage = graph['@graph'].find(item => item['@type'] === 'WebPage');
-  Object.assign(webPage, { '@id': url + '#webpage', url, name: page.title, description: page.description, mainEntity: { '@id': url + '#service' } });
+  // Remove homepage FAQPage before inserting service-specific entities
+  graph['@graph'] = graph['@graph'].filter((item) => item['@type'] !== 'FAQPage');
+  const webPage = graph['@graph'].find((item) => item['@type'] === 'WebPage');
+  Object.assign(webPage, {
+    '@id': url + '#webpage',
+    url,
+    name: page.title,
+    description: page.description,
+    dateModified: lastmod,
+    mainEntity: { '@id': url + '#service' },
+    breadcrumb: { '@id': url + '#breadcrumb' },
+    speakable: {
+      '@type': 'SpeakableSpecification',
+      cssSelector: ['.service-detail-hero h1', '.service-lead', '.faq-list summary', '.faq-list details p'],
+    },
+  });
   graph['@graph'].push(
-    { '@type': 'Service', '@id': url + '#service', name: page.name, serviceType: page.name, url, description: page.description, areaServed: 'Worldwide', provider: { '@id': origin + '/#organization' } },
+    {
+      '@type': 'Service',
+      '@id': url + '#service',
+      name: page.name,
+      serviceType: page.name,
+      url,
+      description: page.description,
+      areaServed: 'Worldwide',
+      provider: { '@id': origin + '/#organization' },
+    },
     {
       '@type': 'BreadcrumbList',
       '@id': url + '#breadcrumb',
@@ -109,16 +170,253 @@ for (const page of pages) {
         name: question,
         acceptedAnswer: { '@type': 'Answer', text: answer },
       })),
-    },
+    }
   );
-  html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, `<script type="application/ld+json">${JSON.stringify(graph)}</script>`);
-  const related = pages.filter(other => other !== page).map(other => `<a href="${other.file}">${other.name} <span aria-hidden="true">↗</span></a>`).join('');
-  const content = `<main id="main" class="service-detail"><section class="wrap service-detail-hero"><a class="service-back" href="/#services">← All services</a><p class="eyebrow">AVUNOR / SERVICES FOR CUSTOMERS WORLDWIDE</p><h1>${page.headline}</h1><p class="service-lead">${page.intro}</p><a class="button" href="#contact">Discuss your project <span aria-hidden="true">↗</span></a></section><section class="section services"><div class="wrap"><h2>${page.section}</h2><p class="service-explanation">${page.explanation}</p><div class="service-grid">${page.offerings.map(([title,description]) => `<article><h3>${title}</h3><p>${description}</p></article>`).join('')}</div></div></section><section class="section wrap"><p class="eyebrow">GETTING STARTED</p><h2>Bring your idea.<br>We’ll shape the next step.</h2><p class="service-explanation">${page.preparation}</p><ol class="service-process"><li><strong>Discover</strong><span>Agree on your audience, goals, and project scope.</span></li><li><strong>Design</strong><span>Map the key journeys and review the interface direction.</span></li><li><strong>Build</strong><span>Develop and test the agreed features, sharing progress along the way.</span></li><li><strong>Launch</strong><span>Prepare the release and hand over the completed project.</span></li></ol></section><section class="section service-faq-section"><div class="wrap"><h2>Your questions, answered.</h2><div class="service-faq">${page.faqs.map(([question,answer])=>`<details><summary>${question}</summary><p>${answer}</p></details>`).join('')}</div></div></section><section class="section wrap related-services"><p class="eyebrow">EXPLORE MORE</p><h2>More ways to build.</h2><nav aria-label="Related services">${related}</nav></section>${contact}</main>`;
+
+  html = html.replace(
+    /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
+    `<script type="application/ld+json">${JSON.stringify(graph)}</script>`
+  );
+
+  const stageForPage = heroStageHtml.replace('data-default-pillar="web"', `data-default-pillar="${page.pillar}"`);
+  const related = pages
+    .filter((other) => other !== page)
+    .map((other) => `<a class="related-service-link" href="${other.file}"><span>${other.name}</span><span aria-hidden="true">↗</span></a>`)
+    .join('');
+
+  const content = `<main id="main" class="service-detail">
+    <section class="service-detail-hero">
+      <div class="wrap">
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">${page.name}</span>
+        </nav>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="hero-kicker"><span class="hero-kicker-dot" aria-hidden="true"></span>AVUNOR Studio, for customers worldwide</p>
+            <h1>${page.headline}</h1>
+            <p class="service-lead">${page.intro}</p>
+            <div class="hero-actions">
+              <a class="button" href="#contact">Discuss your project</a>
+              <a class="button button-outline" href="/#completed-projects">View shipped work</a>
+            </div>
+          </div>
+          ${stageForPage}
+        </div>
+      </div>
+    </section>
+
+    <section class="section band-dark">
+      <div class="wrap">
+        <div class="section-header">
+          <h2>${page.section}</h2>
+          <p class="section-intro">${page.explanation}</p>
+        </div>
+        <div class="service-grid">
+          ${page.offerings
+            .map(
+              ([title, description]) =>
+                `<article class="service-card"><h3>${title}</h3><p>${description}</p></article>`
+            )
+            .join('')}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-header">
+          <h2>Bring your idea. We shape the scope together.</h2>
+          <p class="section-intro">${page.preparation}</p>
+        </div>
+        <ol class="steps" data-process-grid>
+          <li class="step-card" data-process-step><span class="step-number">01</span><h3>Discover</h3><p>Agree on your audience, business goals, and written project scope.</p></li>
+          <li class="step-card" data-process-step><span class="step-number">02</span><h3>Design</h3><p>Map the key user journeys and review the monochrome or brand interface direction.</p></li>
+          <li class="step-card" data-process-step><span class="step-number">03</span><h3>Build</h3><p>Develop and test the agreed features, sharing progress previews along the way.</p></li>
+          <li class="step-card" data-process-step><span class="step-number">04</span><h3>Launch</h3><p>Verify across devices, deploy to production, and hand over the completed project.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section band-surface" id="service-faq">
+      <div class="wrap">
+        <div class="section-header">
+          <h2>Common questions about ${page.name.toLowerCase()}.</h2>
+          <p class="section-intro">Direct answers on scoping, delivery, and working with AVUNOR Studio worldwide.</p>
+        </div>
+        <div class="faq-list">
+          ${page.faqs
+            .map(
+              ([question, answer], idx) =>
+                `<details${idx === 0 ? ' open' : ''}><summary>${question}</summary><p>${answer}</p></details>`
+            )
+            .join('')}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-header">
+          <h2>Explore other AVUNOR services.</h2>
+          <p class="section-intro">Every service follows the same clear scoping and direct-engineering process.</p>
+        </div>
+        <nav class="related-services-nav" aria-label="Related services">${related}</nav>
+      </div>
+    </section>
+
+    ${contact}
+  </main>`;
+
   html = html.replace(/<main id="main">[\s\S]*?<\/main>/, content);
   html = html.replaceAll('href="#" class="brand"', 'href="/" class="brand"');
-  for (const anchor of ['services', 'completed-projects', 'projects', 'approach', 'reviews']) html = html.replaceAll(`href="#${anchor}"`, `href="/#${anchor}"`);
+  for (const anchor of ['services', 'completed-projects', 'projects', 'approach', 'faq', 'reviews']) {
+    html = html.replaceAll(`href="#${anchor}"`, `href="/#${anchor}"`);
+  }
   writeFileSync('public/' + page.file, html);
 }
-const urls = [origin + '/', ...pages.map(page => origin + '/' + page.file)];
-writeFileSync('public/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(url=>`  <url><loc>${url}</loc></url>`).join('\n')}\n</urlset>\n`);
-console.log('Generated three service pages and the four-page sitemap.');
+
+// 1. Sitemap (four canonical HTML URLs with lastmod freshness)
+const urls = [origin + '/', ...pages.map((page) => origin + '/' + page.file)];
+writeFileSync(
+  'public/sitemap.xml',
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
+    .map((url) => `  <url><loc>${url}</loc><lastmod>${lastmod}</lastmod></url>`)
+    .join('\n')}\n</urlset>\n`
+);
+
+// 2. Machine-readable /services.md (Markdown mirror for AI agents & content negotiation)
+const servicesMd = `# AVUNOR Studio — Services & Scoping Guide
+
+> AVUNOR Studio ("Your vision. Built.") is a software design and engineering studio serving startups and businesses worldwide. We design and build custom websites, iOS and Android mobile apps, and focused SaaS products.
+
+- Canonical website: ${origin}/
+- Email: ${business.email || 'avunorstudio@gmail.com'}
+- WhatsApp / Phone: ${business.whatsapp || '+91 94420 41516'}
+- GitHub: https://github.com/Avunor-studio/website
+- Area served: Worldwide (remote collaboration)
+- Last updated: ${lastmod}
+
+## Core Services
+
+| Discipline | Best suited for | Core deliverables | Starting inputs |
+| --- | --- | --- | --- |
+| Website development | Businesses launching online, refreshing a site, or opening a storefront | Information architecture, responsive pages, SEO metadata, structured data, deployment | Goals, required pages, existing URL, brand assets |
+| Mobile app development | Service businesses and startups delivering recurring tasks on phones | Mapped screen flows, mobile UI, core integrations, device testing | Audience, iOS/Android priority, core user journey |
+| SaaS development | Founders validating an MVP or teams replacing spreadsheets with dedicated tools | First-release workflow architecture, role-based dashboards, iterative engineering | Customer problem, user roles, data rules, prototype |
+
+${pages
+  .map(
+    (page) => `## ${page.name}
+
+URL: ${origin}/${page.file}
+
+${page.intro}
+
+${page.offerings.map(([title, desc]) => `- **${title}**: ${desc}`).join('\n')}
+
+**How to prepare:** ${page.preparation}`
+  )
+  .join('\n\n')}
+
+## Shipped & Ongoing Client Work
+
+- **Anime Max** (Completed, Live): E-commerce store for anime merchandise, figurines, and collectibles — https://www.animemax.shop/
+- **Astrology website** (Ongoing, In development): Custom website for an astrologer.
+
+Note: Concept explorations shown on the homepage (Form Studio, Dayly, Pulse) are illustrative design studies and are explicitly labelled separately from client work.
+
+## Pricing & Scoping Policy
+
+AVUNOR Studio quotes every project from a written scope agreed during discovery rather than fixed generic tiers. Share your goals, required pages or user journeys, integrations, and timeline via email (${business.email || 'avunorstudio@gmail.com'}) or WhatsApp (${business.whatsapp || '+91 94420 41516'}) to receive scoping questions, milestones, and a written quotation before development begins.
+`;
+writeFileSync('public/services.md', servicesMd);
+
+// 3. /llms.txt (llmstxt.org compliant directory for AI systems)
+const llmsTxt = `# AVUNOR Studio
+
+> AVUNOR Studio is a software design and engineering studio building custom websites, iOS and Android mobile apps, and SaaS products for startups and businesses worldwide. Tagline: "Your vision. Built."
+
+## Primary Pages
+
+- [Home](${origin}/): Overview of AVUNOR Studio, core disciplines, service comparison matrix, shipped client work, process, and direct-answer FAQs.
+- [Website Development](${origin}/website-development.html): Custom business websites, landing pages, and responsive web development worldwide.
+- [Mobile App Development](${origin}/mobile-app-development.html): iOS and Android product design, booking and service apps, and focused first releases.
+- [SaaS Development](${origin}/saas-development.html): MVP product development, operational dashboards, and workflow iteration.
+
+## Machine-Readable Resources
+
+- [Services & Scoping Guide (Markdown)](${origin}/services.md): Plain-Markdown overview of services, deliverables, real client work, and scoping policy.
+- [Full Site Knowledge Bundle](${origin}/llms-full.txt): Complete site copy, service specifications, and all FAQs in one plain-text Markdown file.
+- [AI Catalog](${origin}/.well-known/ai-catalog.json): Structured manifest of AVUNOR Studio's agent-readable endpoints.
+- [XML Sitemap](${origin}/sitemap.xml): Canonical indexable HTML URLs.
+
+## Verified Business Facts
+
+- Name: AVUNOR Studio (also known as AVUNOR)
+- Area served: Worldwide
+- Email: ${business.email || 'avunorstudio@gmail.com'}
+- Phone / WhatsApp: ${business.whatsapp || '+91 94420 41516'}
+- Live client project: Anime Max (https://www.animemax.shop/) — completed anime merchandise e-commerce store
+- Ongoing client project: Astrology website (in development)
+- Repository: https://github.com/Avunor-studio/website
+- Last updated: ${lastmod}
+`;
+writeFileSync('public/llms.txt', llmsTxt);
+
+// 4. /llms-full.txt (Single-request complete knowledge bundle)
+const homeFaqGraph = JSON.parse(home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'].find(
+  (item) => item['@type'] === 'FAQPage'
+);
+const homeFaqsMd = (homeFaqGraph?.mainEntity || [])
+  .map((q) => `### ${q.name}\n\n${q.acceptedAnswer.text}`)
+  .join('\n\n');
+
+const serviceFaqsMd = pages
+  .map(
+    (page) =>
+      `## ${page.name} — FAQs\n\n${page.faqs.map(([q, a]) => `### ${q}\n\n${a}`).join('\n\n')}`
+  )
+  .join('\n\n');
+
+const llmsFullTxt = `${servicesMd}
+
+## Studio Process
+
+1. **Discover**: Review business goals, audience, and constraints, then agree on a written scope and milestone schedule.
+2. **Design**: Map essential user journeys and shape high-contrast interfaces before engineering begins.
+3. **Build**: Engineer the agreed features cleanly, sharing working progress previews at each milestone.
+4. **Launch**: Verify responsive layouts, technical SEO, and core user journeys across devices, then deploy and hand over full access.
+
+## Homepage FAQs
+
+${homeFaqsMd}
+
+${serviceFaqsMd}
+`;
+writeFileSync('public/llms-full.txt', llmsFullTxt);
+
+// 5. /.well-known/ai-catalog.json (AgentReady AI Catalog manifest)
+mkdirSync('public/.well-known', { recursive: true });
+const aiCatalog = {
+  schema_version: '0.1',
+  name: 'AVUNOR Studio',
+  url: origin + '/',
+  description: 'Custom website development, mobile app development, and SaaS development studio serving clients worldwide.',
+  updated: lastmod,
+  contact: {
+    email: business.email || 'avunorstudio@gmail.com',
+    telephone: '+919442041516',
+  },
+  resources: [
+    { type: 'llms-txt', url: origin + '/llms.txt', media_type: 'text/plain' },
+    { type: 'llms-full-txt', url: origin + '/llms-full.txt', media_type: 'text/plain' },
+    { type: 'markdown-mirror', url: origin + '/services.md', media_type: 'text/markdown' },
+    { type: 'sitemap', url: origin + '/sitemap.xml', media_type: 'application/xml' },
+  ],
+  pages: urls.map((u) => ({ url: u, media_type: 'text/html' })),
+};
+writeFileSync('public/.well-known/ai-catalog.json', JSON.stringify(aiCatalog, null, 2) + '\n');
+
+console.log('Generated three service pages, four-page sitemap, llms.txt, llms-full.txt, services.md, and .well-known/ai-catalog.json.');

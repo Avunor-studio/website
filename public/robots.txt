@@ -1,3 +1,9 @@
+# AVUNOR Studio — Crawl & AI Discovery Policy
+# Allows search engines, AI search discovery crawlers (OAI-SearchBot,
+# PerplexityBot, Claude-SearchBot, Googlebot, Bingbot), and user-directed
+# retrieval agents to index and cite public studio documentation.
+# Machine-readable overview: https://www.avunorstudio.store/llms.txt
+
 User-agent: *
 Allow: /
 Disallow: /api/

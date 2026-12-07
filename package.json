@@ -3,14 +3,20 @@
   "version": "1.0.0",
   "private": true,
   "description": "AVUNOR company website and monochrome brand assets",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "node build.mjs",
+    "build:motion": "bun build src/motion-3d.js --outfile public/motion-3d.js --minify --target browser",
     "dev": "node build.mjs && node review-preview.mjs",
     "test": "node review-test.mjs && node build.mjs && node seo-test.mjs",
     "test:seo": "node build.mjs && node seo-test.mjs",
     "brand:generate": "node brand/generate-brand.mjs",
     "brand:validate": "node brand/validate-brand.mjs"
   },
-  "devDependencies": { "sharp": "0.35.5" }
+  "devDependencies": {
+    "motion": "^15.0.1",
+    "sharp": "0.35.5"
+  }
 }

@@ -6,12 +6,13 @@ Production canonical URL: https://www.avunorstudio.store/
 
 - Descriptive page title and meta description matching AVUNOR's services.
 - Canonical URL using the existing HTTPS/www redirect destination.
-- Organization, WebSite, and WebPage JSON-LD with actual business contact information.
-- Service-specific headings and introductory copy.
-- Open Graph and Twitter card metadata with a 1200 × 630 PNG preview.
-- `robots.txt` and a sitemap listing the homepage and three dedicated service pages. Section anchors are not separate pages.
-- Outlined logo plus a 512 × 512 organization logo PNG.
-- Existing mobile layouts, accessible navigation, image dimensions, deferred scripts, and static page content retained.
+- Organization, WebSite, WebPage (with `speakable` and `dateModified`), Service, BreadcrumbList, and FAQPage JSON-LD with actual business contact information.
+- Service-specific headings, introductory definitions, a structured service comparison table, and direct-answer FAQ blocks.
+- Monochrome Open Graph and Twitter card metadata with a 1200 × 630 PNG preview (`theme-color: #000000`).
+- `robots.txt` allowing search engines and AI discovery crawlers, plus a four-page `sitemap.xml` with `lastmod` dates.
+- Agent-readiness / AEO discovery assets: `/llms.txt`, `/llms-full.txt`, `/services.md`, `/.well-known/ai-catalog.json`, HTML `<link rel="alternate">` / `<link rel="ai-catalog">` tags, HTTP `Link` discovery headers, and `Accept: text/markdown` content negotiation on `/` in `worker.mjs`.
+- Outlined monochrome logo (black and reversed-white SVGs) plus a 512 × 512 organization logo PNG.
+- Responsive monochrome layouts, accessible navigation, Motion-powered 3D progressive enhancement (`public/motion-3d.js`), image dimensions, deferred scripts, and full static HTML content retained without JS dependencies.
 
 ## Google Search Console setup
 

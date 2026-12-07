@@ -1,0 +1,28 @@
+# AVUNOR Studio
+
+> AVUNOR Studio is a software design and engineering studio building custom websites, iOS and Android mobile apps, and SaaS products for startups and businesses worldwide. Tagline: "Your vision. Built."
+
+## Primary Pages
+
+- [Home](https://www.avunorstudio.store/): Overview of AVUNOR Studio, core disciplines, service comparison matrix, shipped client work, process, and direct-answer FAQs.
+- [Website Development](https://www.avunorstudio.store/website-development.html): Custom business websites, landing pages, and responsive web development worldwide.
+- [Mobile App Development](https://www.avunorstudio.store/mobile-app-development.html): iOS and Android product design, booking and service apps, and focused first releases.
+- [SaaS Development](https://www.avunorstudio.store/saas-development.html): MVP product development, operational dashboards, and workflow iteration.
+
+## Machine-Readable Resources
+
+- [Services & Scoping Guide (Markdown)](https://www.avunorstudio.store/services.md): Plain-Markdown overview of services, deliverables, real client work, and scoping policy.
+- [Full Site Knowledge Bundle](https://www.avunorstudio.store/llms-full.txt): Complete site copy, service specifications, and all FAQs in one plain-text Markdown file.
+- [AI Catalog](https://www.avunorstudio.store/.well-known/ai-catalog.json): Structured manifest of AVUNOR Studio's agent-readable endpoints.
+- [XML Sitemap](https://www.avunorstudio.store/sitemap.xml): Canonical indexable HTML URLs.
+
+## Verified Business Facts
+
+- Name: AVUNOR Studio (also known as AVUNOR)
+- Area served: Worldwide
+- Email: avunorstudio@gmail.com
+- Phone / WhatsApp: +91 94420 41516
+- Live client project: Anime Max (https://www.animemax.shop/) — completed anime merchandise e-commerce store
+- Ongoing client project: Astrology website (in development)
+- Repository: https://github.com/Avunor-studio/website
+- Last updated: 2026-12-07
