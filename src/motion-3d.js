@@ -563,24 +563,41 @@ function initHero3DCanvas() {
   let currentKey = stage.dataset.defaultPillar || 'web';
   if (!SCULPTURES[currentKey]) currentKey = 'web';
 
-  // Motion-driven reactive 3D camera, explode state, hover tilt & morph pulse
+  // Motion-driven reactive 3D camera, explode state, tactile grab & morph springs
   const mvRotX = motionValue(SCULPTURES[currentKey].camera.rx);
   const mvRotY = motionValue(SCULPTURES[currentKey].camera.ry);
-  const mvHoverX = motionValue(0);
-  const mvHoverY = motionValue(0);
   const mvScale = motionValue(reducedMotion.matches ? 1 : 0.86);
+  const mvGrabScale = motionValue(1);
   const mvExplode = motionValue(0);
   const mvScrollTwist = motionValue(0);
 
   let isExploded = false;
   let isDragging = false;
+  let isHovering = false;
+  let dragStartX = 0;
+  let dragStartY = 0;
+  let touchAxis = null; // 'x' | 'y' | null
   let lastPointerX = 0;
   let lastPointerY = 0;
+
+  // Fluid physical inertia + critically-damped hover & drag targets
+  let dragTargetX = SCULPTURES[currentKey].camera.rx;
+  let dragTargetY = SCULPTURES[currentKey].camera.ry;
+  let velX = 0;
+  let velY = 0;
+  let hoverTargetX = 0;
+  let hoverTargetY = 0;
+  let hoverX = 0;
+  let hoverY = 0;
+  let hoverBreath = 0;
+  let idleBlend = 1;
   let idleYaw = 0;
   let clock = 0;
   let lastFrameTime = performance.now();
   let width = 0;
   let height = 0;
+  let rotXAnim = null;
+  let rotYAnim = null;
 
   function resize() {
     const rect = canvas.getBoundingClientRect();
@@ -608,24 +625,61 @@ function initHero3DCanvas() {
 
     if (!reducedMotion.matches && !document.hidden) {
       clock += dt;
-      if (!isDragging) {
-        idleYaw += dt * 0.24;
+
+      // Smooth frame-rate-independent exponential damping
+      const followRate = 1 - Math.exp(-18 * dt);
+      const hoverRate = 1 - Math.exp(-9 * dt);
+      const breathTarget = isDragging ? 0.24 : isHovering ? 0.14 : 0;
+      hoverBreath += (breathTarget - hoverBreath) * (1 - Math.exp(-7 * dt));
+
+      hoverX += (hoverTargetX - hoverX) * hoverRate;
+      hoverY += (hoverTargetY - hoverY) * hoverRate;
+
+      if (isDragging) {
+        // Silky spring-like follow behind cursor (never jittery or stiff)
+        const curX = mvRotX.get();
+        const curY = mvRotY.get();
+        mvRotX.set(curX + (dragTargetX - curX) * followRate);
+        mvRotY.set(curY + (dragTargetY - curY) * followRate);
+        idleBlend = 0;
+      } else {
+        // Free physical coasting momentum after flick & release
+        const speed = Math.hypot(velX, velY);
+        if (speed > 0.0004) {
+          const nextY = mvRotY.get() + velY * dt * 60;
+          const nextX = Math.max(-1.05, Math.min(0.68, mvRotX.get() + velX * dt * 60));
+          mvRotY.set(nextY);
+          mvRotX.set(nextX);
+          const frictionY = Math.pow(0.14, dt);
+          const frictionX = Math.pow(0.06, dt);
+          velY *= frictionY;
+          velX *= frictionX;
+        } else {
+          velX = 0;
+          velY = 0;
+        }
+
+        // Smoothly ramp ambient turntable rotation back in once user stops interacting
+        const targetIdle = isHovering ? 0.18 : 1;
+        idleBlend += (targetIdle - idleBlend) * (1 - Math.exp(-2.4 * dt));
+        idleYaw += dt * 0.24 * idleBlend;
       }
     }
 
     ctx.clearRect(0, 0, width, height);
 
     const sculpture = SCULPTURES[currentKey];
-    const rx = mvRotX.get() + mvHoverX.get();
-    const ry = mvRotY.get() + mvHoverY.get() + idleYaw + mvScrollTwist.get();
-    const scaleFactor = mvScale.get();
-    const explodeAmount = mvExplode.get();
+    const rx = mvRotX.get() + hoverX;
+    const ry = mvRotY.get() + hoverY + idleYaw + mvScrollTwist.get();
+    const scaleFactor = mvScale.get() * mvGrabScale.get();
+    const explodeAmount = Math.min(1.15, mvExplode.get() + (isExploded ? 0 : hoverBreath));
 
     const cx = width * 0.5;
-    const cy = height * 0.52;
-    const baseSize = Math.min(width, height);
-    const fov = baseSize * 1.46;
-    const viewerDist = 5.55;
+    const cy = height * 0.51;
+    // Scale safely against both width and height so compact phones & wide tablets never clip
+    const baseSize = Math.min(width * 0.82, height);
+    const fov = baseSize * 1.44;
+    const viewerDist = 5.6;
 
     // 1. Subtle studio soft ground glow + perspective architectural grid
     const floorY = -1.32;
@@ -927,6 +981,13 @@ function initHero3DCanvas() {
     }
   }
 
+  function stopRotationSprings() {
+    if (rotXAnim && typeof rotXAnim.stop === 'function') rotXAnim.stop();
+    if (rotYAnim && typeof rotYAnim.stop === 'function') rotYAnim.stop();
+    rotXAnim = null;
+    rotYAnim = null;
+  }
+
   function setSculpture(key, immediate = false) {
     if (!SCULPTURES[key]) return;
     currentKey = key;
@@ -941,19 +1002,32 @@ function initHero3DCanvas() {
     if (coordReadout) coordReadout.textContent = target.coords;
     if (specReadout) specReadout.textContent = target.spec;
 
+    stopRotationSprings();
+    velX = 0;
+    velY = 0;
+
     if (immediate || reducedMotion.matches) {
       mvRotX.set(target.camera.rx);
       mvRotY.set(target.camera.ry);
+      dragTargetX = target.camera.rx;
+      dragTargetY = target.camera.ry;
       mvScale.set(1);
       idleYaw = 0;
       render(performance.now());
       return;
     }
 
+    // Absorb accumulated idleYaw into mvRotY so transitions never jump
+    const currentY = mvRotY.get() + idleYaw;
+    mvRotY.set(currentY);
     idleYaw = 0;
-    animate(mvScale, [0.84, 1], { type: spring, stiffness: 220, damping: 20 });
-    animate(mvRotX, target.camera.rx, { type: spring, stiffness: 130, damping: 18 });
-    animate(mvRotY, target.camera.ry, { type: spring, stiffness: 130, damping: 18 });
+
+    // Lively spring flourish into the selected model's angle
+    animate(mvScale, [0.88, 1], { type: spring, stiffness: 200, damping: 16, mass: 0.85 });
+    rotXAnim = animate(mvRotX, target.camera.rx, { type: spring, stiffness: 150, damping: 16, mass: 0.9 });
+    rotYAnim = animate(mvRotY, target.camera.ry, { type: spring, stiffness: 135, damping: 16, mass: 0.9 });
+    dragTargetX = target.camera.rx;
+    dragTargetY = target.camera.ry;
   }
 
   function toggleExplode() {
@@ -968,7 +1042,7 @@ function initHero3DCanvas() {
       render(performance.now());
       return;
     }
-    animate(mvExplode, isExploded ? 1 : 0, { type: spring, stiffness: 150, damping: 18 });
+    animate(mvExplode, isExploded ? 1 : 0, { type: spring, stiffness: 185, damping: 14, mass: 0.85 });
   }
 
   buttons.forEach((btn) => {
@@ -979,50 +1053,115 @@ function initHero3DCanvas() {
     explodeBtn.addEventListener('click', toggleExplode);
   }
 
-  // Interactive 3D drag-to-orbit + subtle hover parallax on pointer devices
-  canvas.addEventListener('pointerdown', (event) => {
+  // Fluid drag-to-orbit with physical momentum + horizontal touch spin + expressive hover tilt
+  canvas.addEventListener('pointerenter', (event) => {
     if (event.pointerType === 'touch') return;
-    isDragging = true;
+    isHovering = true;
+  });
+
+  canvas.addEventListener('pointerdown', (event) => {
+    stopRotationSprings();
+    // Fold idleYaw & hover offsets seamlessly into base rotation so grab has zero jump
+    const baseY = mvRotY.get() + idleYaw + hoverY;
+    const baseX = mvRotX.get() + hoverX;
+    mvRotY.set(baseY);
+    mvRotX.set(baseX);
+    idleYaw = 0;
+    hoverX = 0;
+    hoverY = 0;
+    hoverTargetX = 0;
+    hoverTargetY = 0;
+
+    dragTargetX = baseX;
+    dragTargetY = baseY;
+    dragStartX = event.clientX;
+    dragStartY = event.clientY;
     lastPointerX = event.clientX;
     lastPointerY = event.clientY;
-    canvas.setPointerCapture(event.pointerId);
+    velX = 0;
+    velY = 0;
+    touchAxis = event.pointerType === 'touch' ? null : 'x';
+
+    if (event.pointerType !== 'touch') {
+      isDragging = true;
+      canvas.setPointerCapture(event.pointerId);
+      if (!reducedMotion.matches) {
+        animate(mvGrabScale, 1.045, { type: spring, stiffness: 320, damping: 22 });
+      }
+    }
   });
 
   canvas.addEventListener('pointermove', (event) => {
-    if (event.pointerType === 'touch') return;
+    if (event.pointerType === 'touch') {
+      if (touchAxis === 'y') return;
+      const dx = event.clientX - lastPointerX;
+      const dy = event.clientY - lastPointerY;
+      if (touchAxis === null) {
+        const totalDx = Math.abs(event.clientX - dragStartX);
+        const totalDy = Math.abs(event.clientY - dragStartY);
+        if (totalDx < 6 && totalDy < 6) return;
+        touchAxis = totalDx >= totalDy ? 'x' : 'y';
+        if (touchAxis === 'y') return;
+        isDragging = true;
+      }
+      lastPointerX = event.clientX;
+      lastPointerY = event.clientY;
+      const stepY = dx * 0.015;
+      dragTargetY += stepY;
+      velY = velY * 0.5 + stepY * 0.5;
+      return;
+    }
+
     if (isDragging) {
       const dx = event.clientX - lastPointerX;
       const dy = event.clientY - lastPointerY;
       lastPointerX = event.clientX;
       lastPointerY = event.clientY;
-      mvRotY.set(mvRotY.get() + dx * 0.01);
-      const nextRx = Math.max(-1.05, Math.min(0.65, mvRotX.get() - dy * 0.008));
-      mvRotX.set(nextRx);
+
+      const stepY = dx * 0.0145;
+      const stepX = -dy * 0.011;
+      dragTargetY += stepY;
+      dragTargetX = Math.max(-1.05, Math.min(0.68, dragTargetX + stepX));
+
+      // Exponentially smoothed release velocity for silky flick coasting
+      velY = velY * 0.45 + stepY * 0.55;
+      velX = velX * 0.45 + stepX * 0.55;
       return;
     }
+
     if (reducedMotion.matches) return;
+    isHovering = true;
     const rect = canvas.getBoundingClientRect();
     const nx = (event.clientX - rect.left) / rect.width - 0.5;
     const ny = (event.clientY - rect.top) / rect.height - 0.5;
-    animate(mvHoverY, nx * 0.24, { type: spring, stiffness: 160, damping: 24 });
-    animate(mvHoverX, -ny * 0.16, { type: spring, stiffness: 160, damping: 24 });
+    hoverTargetY = nx * 0.42;
+    hoverTargetX = -ny * 0.28;
   });
 
   function endDrag() {
+    touchAxis = null;
     if (!isDragging) return;
     isDragging = false;
-    const target = SCULPTURES[currentKey];
-    animate(mvRotX, target.camera.rx, { type: spring, stiffness: 110, damping: 20 });
+    if (!reducedMotion.matches) {
+      animate(mvGrabScale, 1, { type: spring, stiffness: 260, damping: 20 });
+    }
+    // Clamp release inertia to a comfortable max spin speed
+    velY = Math.max(-0.22, Math.min(0.22, velY));
+    velX = Math.max(-0.12, Math.min(0.12, velX));
   }
 
   canvas.addEventListener('pointerup', endDrag);
   canvas.addEventListener('pointercancel', endDrag);
   canvas.addEventListener('pointerleave', () => {
+    isHovering = false;
+    hoverTargetX = 0;
+    hoverTargetY = 0;
     endDrag();
-    if (!reducedMotion.matches) {
-      animate(mvHoverX, 0, { type: spring, stiffness: 150, damping: 22 });
-      animate(mvHoverY, 0, { type: spring, stiffness: 150, damping: 22 });
-    }
+  });
+
+  // Double-click canvas to toggle exploded layers smoothly
+  canvas.addEventListener('dblclick', () => {
+    toggleExplode();
   });
 
   // Initial pose

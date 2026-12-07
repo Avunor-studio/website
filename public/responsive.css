@@ -1,39 +1,48 @@
-/* Responsive layout system optimized across compact phones (320px),
-   standard smartphones, tablets, laptops, and ultra-wide displays. */
+/* Comprehensive responsive layout system for all screen sizes & orientations:
+   Ultra-wide (1600px+), Desktop (1280px–1440px), Split-screen / Landscape Tablet (920px–1200px),
+   Portrait Tablet (720px–920px), Large & Standard Phones (375px–640px), Compact Phones (320px–374px),
+   and Mobile Landscape (short viewports). */
 
+/* Ultra-wide displays */
 @media (min-width: 1600px) {
   :root {
     --max-w: 1440px;
   }
 
   .monolith-stage {
-    min-height: 520px;
+    min-height: 510px;
   }
 
   .sculpture-canvas {
-    height: 350px;
+    height: 340px;
   }
 }
 
-@media (max-width: 1140px) {
-  .hero-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 40px;
+/* Compact desktop & landscape tablet (921px - 1180px):
+   Keep hero 2-column so the 3D window stays beside the copy above the fold */
+@media (max-width: 1180px) {
+  :root {
+    --gutter: clamp(20px, 4vw, 48px);
   }
 
-  .hero-copy {
-    max-width: 68ch;
+  .hero-title {
+    font-size: clamp(2.15rem, 3.8vw, 3.4rem);
   }
 
   .monolith-stage {
-    min-height: 460px;
-    max-width: 720px;
-    width: 100%;
-    margin-inline: auto;
+    min-height: 420px;
   }
 
-  .hero-facts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .monolith-viewport {
+    min-height: 255px;
+  }
+
+  .sculpture-canvas {
+    height: 265px;
+  }
+
+  .monolith-hud-top {
+    font-size: 10px;
   }
 
   .service-grid {
@@ -51,7 +60,7 @@
 
   .section-header {
     grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
+    gap: 14px;
   }
 
   .section-meta-link,
@@ -64,10 +73,10 @@
   }
 }
 
-/* Tablet & smaller laptop navigation switch */
+/* Tablet & split-screen header switch + full-width flush stacked hero (<= 960px) */
 @media (max-width: 960px) {
   .header {
-    height: 76px;
+    height: 72px;
     position: relative;
   }
 
@@ -82,19 +91,20 @@
     left: 0;
     right: 0;
     background: var(--paper);
-    padding: 20px var(--gutter) 24px;
+    padding: 18px var(--gutter) 22px;
     border-bottom: 1px solid var(--obsidian);
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
     z-index: 45;
-    max-height: calc(100dvh - 76px);
+    max-height: calc(100dvh - 72px);
     overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   .header nav.open {
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 6px;
+    gap: 4px;
   }
 
   .header nav > a:not(.nav-cta) {
@@ -105,9 +115,56 @@
 
   .header nav > .nav-cta {
     width: 100%;
-    margin-top: 8px;
+    margin-top: 10px;
     min-height: 48px;
     border-radius: var(--radius-sm);
+  }
+
+  .hero {
+    padding-top: clamp(28px, 4.5vw, 48px);
+    padding-bottom: clamp(40px, 5vw, 60px);
+  }
+
+  /* Stack hero cleanly with 100% full-width flush 3D stage — zero awkward centering indent */
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .hero-copy {
+    max-width: none;
+    gap: 18px;
+  }
+
+  .hero-title {
+    font-size: clamp(2.15rem, 5.4vw, 3.35rem);
+    max-width: 20ch;
+  }
+
+  .hero-lead {
+    max-width: 62ch;
+  }
+
+  .monolith-stage {
+    width: 100%;
+    max-width: none;
+    margin-inline: 0;
+    min-height: 0;
+  }
+
+  .monolith-viewport {
+    min-height: 270px;
+  }
+
+  .sculpture-canvas {
+    height: clamp(240px, 38vw, 310px);
+  }
+
+  .hero-facts {
+    margin-top: 32px;
+    padding-top: 22px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 24px;
   }
 
   .steps {
@@ -116,7 +173,6 @@
   }
 
   .concept-grid,
-  .client-project-grid,
   .review-entry,
   .contact-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -134,6 +190,10 @@
 
 /* Mobile & portrait tablet table-to-card transformation (zero horizontal scrolling) */
 @media (max-width: 780px) {
+  .client-project-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .table-scroll {
     border: 0;
     overflow: visible;
@@ -155,7 +215,7 @@
 
   .scope-table tbody {
     display: grid;
-    gap: 16px;
+    gap: 14px;
   }
 
   .scope-table tr {
@@ -169,7 +229,7 @@
   .scope-table tbody th {
     display: block;
     width: 100%;
-    padding: 0 0 12px;
+    padding: 0 0 10px;
     margin-bottom: 12px;
     border-bottom: 1px solid var(--hairline-dark-strong);
     font-family: var(--font-display);
@@ -197,63 +257,157 @@
   }
 }
 
-/* Smartphones (up to 640px) */
+/* Standard & Large Smartphones (<= 640px) */
 @media (max-width: 640px) {
+  :root {
+    --gutter: 18px;
+  }
+
+  html {
+    scroll-padding-top: 76px;
+  }
+
+  .header {
+    height: 68px;
+  }
+
   .header > .brand {
-    width: 158px;
+    width: 152px;
+  }
+
+  .section {
+    padding-block: 52px;
+  }
+
+  .section-header {
+    margin-bottom: 32px;
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 7.2vw, 2.35rem);
+    line-height: 1.1;
+  }
+
+  .hero {
+    padding-top: 24px;
+    padding-bottom: 40px;
   }
 
   .hero-title {
-    font-size: clamp(2.1rem, 8.2vw, 2.9rem);
+    font-size: clamp(2rem, 8.2vw, 2.75rem);
     line-height: 1.06;
+    max-width: none;
+  }
+
+  .hero-lead {
+    font-size: 15.5px;
+    line-height: 1.62;
   }
 
   .hero-actions {
     width: 100%;
     flex-direction: column;
+    gap: 10px;
   }
 
   .hero-actions .button {
     width: 100%;
+    min-height: 48px;
   }
 
-  .hero-facts {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-  }
-
+  /* Compact, flush 3D sculpture card for phones */
   .monolith-stage {
-    min-height: 410px;
-    padding: 16px;
-  }
-
-  .monolith-viewport {
-    min-height: 250px;
-  }
-
-  .sculpture-canvas {
-    height: 250px;
+    padding: 14px;
+    border-radius: var(--radius-md);
   }
 
   .monolith-hud-top {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .monolith-hud-right [data-coord-readout] {
+    display: none;
+  }
+
+  .monolith-viewport {
+    min-height: 225px;
+  }
+
+  .sculpture-canvas {
+    height: 230px;
   }
 
   .monolith-hint {
     display: none;
   }
 
+  .monolith-controls {
+    padding-top: 12px;
+    gap: 10px;
+  }
+
+  .monolith-pills {
+    gap: 6px;
+  }
+
   .pillar-btn {
+    min-height: 42px;
     padding: 8px 6px;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+
+  .monolith-spec {
+    font-size: 12.5px;
+  }
+
+  /* Keep hero facts compact 2x2 on phones instead of a long 4-row vertical list */
+  .hero-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 16px;
+  }
+
+  .hero-fact dt {
     font-size: 12px;
+  }
+
+  .hero-fact dd {
+    font-size: 13.5px;
+  }
+
+  .service-card {
+    padding: 24px 20px;
+  }
+
+  .client-project {
+    padding: 22px;
+  }
+
+  .client-project h3 {
+    margin: 20px 0 10px;
+    font-size: 1.55rem;
+  }
+
+  .client-project > p {
+    font-size: 15px;
+    margin-bottom: 22px;
+  }
+
+  .mock.business {
+    padding: 16px;
   }
 
   .studio-body {
     grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
+    gap: 18px;
+    padding: 18px;
+  }
+
+  .studio-nav {
+    padding: 14px 18px;
   }
 
   .studio-nav > span {
@@ -261,10 +415,19 @@
   }
 
   .building {
-    min-height: 150px;
+    min-height: 145px;
   }
 
-  /* Collapse SaaS concept sidebar cleanly into top bar on narrow phones */
+  .studio-foot {
+    padding: 12px 18px;
+    font-size: 10px;
+  }
+
+  /* Collapse SaaS concept sidebar cleanly into top bar on phones */
+  .mock.saas {
+    padding: 16px;
+  }
+
   .dashboard {
     flex-direction: column;
   }
@@ -289,10 +452,41 @@
     font-size: 9px;
   }
 
+  .faq-list summary {
+    padding: 18px 0;
+    font-size: 16.5px;
+  }
+
+  .faq-list details p {
+    font-size: 15px;
+  }
+
   .review-fields,
-  .steps,
-  .footer-grid {
+  .steps {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-band {
+    padding-block: 60px;
+  }
+
+  .contact-band h2 {
+    font-size: clamp(2rem, 8vw, 2.7rem);
+  }
+
+  .site-footer {
+    padding-top: 44px;
+    padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px;
+    padding-bottom: 32px;
+  }
+
+  .footer-brand-col {
+    grid-column: 1 / -1;
   }
 
   .related-services-nav {
@@ -304,30 +498,67 @@
   }
 
   .contact-launcher {
-    right: max(16px, env(safe-area-inset-right, 0px));
-    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    right: max(14px, env(safe-area-inset-right, 0px));
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    min-height: 46px;
+    padding: 10px 16px;
+    font-size: 13.5px;
   }
 
   .contact-panel {
-    right: max(16px, env(safe-area-inset-right, 0px));
-    bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+    right: max(14px, env(safe-area-inset-right, 0px));
+    left: max(14px, env(safe-area-inset-left, 0px));
+    width: auto;
+    max-width: none;
+    bottom: calc(70px + env(safe-area-inset-bottom, 0px));
   }
 }
 
-/* Compact phones (320px - 460px) */
-@media (max-width: 460px) {
+/* Ultra-compact phones (320px - 420px) */
+@media (max-width: 420px) {
+  :root {
+    --gutter: 14px;
+  }
+
   .header > .brand {
-    width: 140px;
+    width: 132px;
   }
 
   .menu {
-    padding: 6px 11px;
+    padding: 6px 10px;
     font-size: 13px;
   }
 
   .hero-kicker {
-    font-size: 12px;
-    padding: 6px 12px;
+    font-size: 11.5px;
+    padding: 5px 10px;
+  }
+
+  .hero-title {
+    font-size: clamp(1.85rem, 8.6vw, 2.3rem);
+  }
+
+  .hero-facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .sculpture-canvas {
+    height: 210px;
+  }
+
+  .monolith-viewport {
+    min-height: 205px;
+  }
+
+  .pillar-btn {
+    font-size: 11.5px;
+    padding: 7px 4px;
+  }
+
+  .explode-btn {
+    font-size: 10.5px;
+    padding: 4px 8px;
   }
 
   .stats {
@@ -356,6 +587,34 @@
     min-width: 0;
     padding: 8px 4px;
     font-size: 13px;
+  }
+
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+
+/* Mobile landscape / very short viewports */
+@media (max-height: 540px) and (orientation: landscape) {
+  .header {
+    height: 58px;
+  }
+
+  .hero {
+    padding-top: 20px;
+  }
+
+  .monolith-stage {
+    min-height: 310px;
+  }
+
+  .monolith-viewport {
+    min-height: 195px;
+  }
+
+  .sculpture-canvas {
+    height: 200px;
   }
 }
 

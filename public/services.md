@@ -53,10 +53,10 @@ Build software around a problem worth solving. AVUNOR offers SaaS product design
 
 **How to prepare:** Share the customer problem, intended users, essential workflows, business rules, and any existing product or prototype. Requirements for data, user access, and integrations should be discussed early so the scope is clear.
 
-## Shipped & Ongoing Client Work
+## Shipped Client Work
 
 - **Anime Max** (Completed, Live): E-commerce store for anime merchandise, figurines, and collectibles — https://www.animemax.shop/
-- **Astrology website** (Ongoing, In development): Custom website for an astrologer.
+- **AstroVision** (Completed, Live): Custom astrology website — https://www.astrovision.world/
 
 Note: Concept explorations shown on the homepage (Form Studio, Dayly, Pulse) are illustrative design studies and are explicitly labelled separately from client work.
 

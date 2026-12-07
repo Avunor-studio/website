@@ -320,10 +320,10 @@ ${page.offerings.map(([title, desc]) => `- **${title}**: ${desc}`).join('\n')}
   )
   .join('\n\n')}
 
-## Shipped & Ongoing Client Work
+## Shipped Client Work
 
 - **Anime Max** (Completed, Live): E-commerce store for anime merchandise, figurines, and collectibles — https://www.animemax.shop/
-- **Astrology website** (Ongoing, In development): Custom website for an astrologer.
+- **AstroVision** (Completed, Live): Custom astrology website — https://www.astrovision.world/
 
 Note: Concept explorations shown on the homepage (Form Studio, Dayly, Pulse) are illustrative design studies and are explicitly labelled separately from client work.
 
@@ -359,7 +359,7 @@ const llmsTxt = `# AVUNOR Studio
 - Email: ${business.email || 'avunorstudio@gmail.com'}
 - Phone / WhatsApp: ${business.whatsapp || '+91 94420 41516'}
 - Live client project: Anime Max (https://www.animemax.shop/) — completed anime merchandise e-commerce store
-- Ongoing client project: Astrology website (in development)
+- Live client project: AstroVision (https://www.astrovision.world/) — completed astrology website
 - Repository: https://github.com/Avunor-studio/website
 - Last updated: ${lastmod}
 `;

@@ -23,6 +23,6 @@
 - Email: avunorstudio@gmail.com
 - Phone / WhatsApp: +91 94420 41516
 - Live client project: Anime Max (https://www.animemax.shop/) — completed anime merchandise e-commerce store
-- Ongoing client project: Astrology website (in development)
+- Live client project: AstroVision (https://www.astrovision.world/) — completed astrology website
 - Repository: https://github.com/Avunor-studio/website
 - Last updated: 2026-12-07

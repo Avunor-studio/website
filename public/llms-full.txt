@@ -53,10 +53,10 @@ Build software around a problem worth solving. AVUNOR offers SaaS product design
 
 **How to prepare:** Share the customer problem, intended users, essential workflows, business rules, and any existing product or prototype. Requirements for data, user access, and integrations should be discussed early so the scope is clear.
 
-## Shipped & Ongoing Client Work
+## Shipped Client Work
 
 - **Anime Max** (Completed, Live): E-commerce store for anime merchandise, figurines, and collectibles — https://www.animemax.shop/
-- **Astrology website** (Ongoing, In development): Custom website for an astrologer.
+- **AstroVision** (Completed, Live): Custom astrology website — https://www.astrovision.world/
 
 Note: Concept explorations shown on the homepage (Form Studio, Dayly, Pulse) are illustrative design studies and are explicitly labelled separately from client work.
 
@@ -88,7 +88,7 @@ Every project is quoted from an agreed written scope rather than a fixed one-siz
 
 ### What real projects has AVUNOR Studio built?
 
-AVUNOR Studio built and launched Anime Max (https://www.animemax.shop/), a live e-commerce store for anime merchandise, figurines, and collectibles. The studio also has an ongoing custom website in development for an astrologer. Separate concept explorations on this site are explicitly labelled as illustrative.
+AVUNOR Studio built and launched Anime Max (https://www.animemax.shop/), a live e-commerce store for anime merchandise, figurines, and collectibles, and AstroVision (https://www.astrovision.world/), a completed and live astrology website. Separate concept explorations on this site are explicitly labelled as illustrative.
 
 ### Can AVUNOR build a focused MVP before a full product?
 
