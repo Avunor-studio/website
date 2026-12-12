@@ -1,7 +1,6 @@
 import { readFileSync, readdirSync, mkdirSync, writeFileSync, rmSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import './generate-service-pages.mjs';
-
 const types = {
   html: 'text/html; charset=utf-8',
   css: 'text/css; charset=utf-8',
