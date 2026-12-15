@@ -11,6 +11,10 @@ assert(html.includes('Website, Mobile App &amp; SaaS Development'));
 assert(html.includes('Website development</h3>'));
 assert(html.includes('Mobile app development</h3>'));
 assert(html.includes('SaaS development</h3>'));
+assert(html.includes('id="products"'));
+assert(html.includes('ClientBrief</h3>'));
+assert(html.includes('https://www.clientbrief.online/'));
+assert(html.includes('href="products.html"'));
 assert(html.includes('name="theme-color" content="#000000"'));
 assert(html.includes('rel="alternate" type="text/markdown" href="/services.md"'));
 assert(html.includes('rel="ai-catalog" href="/.well-known/ai-catalog.json"'));
@@ -34,8 +38,9 @@ assert.equal(social.readUInt32BE(16), 1200);
 assert.equal(social.readUInt32BE(20), 630);
 
 const sitemap = readFileSync('public/sitemap.xml', 'utf8');
-assert.equal((sitemap.match(/<loc>/g) || []).length, 4);
+assert.equal((sitemap.match(/<loc>/g) || []).length, 5);
 assert(sitemap.includes(`<loc>${origin}/</loc>`));
+assert(sitemap.includes(`<loc>${origin}/products.html</loc>`));
 assert(!sitemap.includes('#'));
 
 const robots = readFileSync('public/robots.txt', 'utf8');
@@ -74,6 +79,31 @@ for (const file of ['website-development.html', 'mobile-app-development.html', '
 }
 assert.equal(titles.size, 3);
 
+// Verify dedicated Products page featuring ClientBrief
+{
+  const file = 'products.html';
+  const page = readFileSync('public/' + file, 'utf8');
+  const url = origin + '/' + file;
+  assert.equal((page.match(/<h1(?:\s|>)/g) || []).length, 1);
+  assert(page.includes(`rel="canonical" href="${url}"`));
+  assert(page.includes(`property="og:url" content="${url}"`));
+  assert(!page.includes('src="reviews.js"'));
+  assert(page.includes('ClientBrief'));
+  assert(page.includes('https://www.clientbrief.online/'));
+  const data = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const app = data['@graph'].find(item => item['@type'] === 'SoftwareApplication');
+  const breadcrumb = data['@graph'].find(item => item['@type'] === 'BreadcrumbList');
+  const faq = data['@graph'].find(item => item['@type'] === 'FAQPage');
+  assert.equal(app.name, 'ClientBrief');
+  assert.equal(app.url, 'https://www.clientbrief.online/');
+  assert.deepEqual(breadcrumb.itemListElement.map(item => item.item), [origin + '/', url]);
+  assert.equal(faq.mainEntity.length, 4);
+  for (const anchor of page.matchAll(/href="(#[^"]+)"/g)) assert(page.includes(`id="${anchor[1].slice(1)}"`), file + ': ' + anchor[1]);
+  const response = await worker.fetch(new Request(url), {});
+  assert.equal(response.status, 200);
+  assert((await response.text()).includes('https://www.clientbrief.online/'));
+}
+
 // Verify static & AEO discovery assets through the built worker
 for (const [asset, type] of [
   ['robots.txt', 'text/plain'],
@@ -84,6 +114,7 @@ for (const [asset, type] of [
   ['.well-known/ai-catalog.json', 'application/json'],
   ['social-preview.png', 'image/png'],
   ['avunor-symbol.png', 'image/png'],
+  ['clientbrief-icon.svg', 'image/svg+xml'],
 ]) {
   const response = await worker.fetch(new Request(origin + '/' + asset), {});
   assert.equal(response.status, 200, asset);

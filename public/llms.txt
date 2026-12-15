@@ -8,6 +8,7 @@
 - [Website Development](https://www.avunorstudio.store/website-development.html): Custom business websites, landing pages, and responsive web development worldwide.
 - [Mobile App Development](https://www.avunorstudio.store/mobile-app-development.html): iOS and Android product design, booking and service apps, and focused first releases.
 - [SaaS Development](https://www.avunorstudio.store/saas-development.html): MVP product development, operational dashboards, and workflow iteration.
+- [Studio Products](https://www.avunorstudio.store/products.html): In-house software built and operated by AVUNOR Studio, featuring ClientBrief (https://www.clientbrief.online/).
 
 ## Machine-Readable Resources
 
@@ -22,7 +23,8 @@
 - Area served: Worldwide
 - Email: avunorstudio@gmail.com
 - Phone / WhatsApp: +91 94420 41516
+- In-house SaaS product: ClientBrief (https://www.clientbrief.online/) — post-meeting workspace for agencies turning calls and intake into source-cited briefs and client approvals
 - Live client project: Anime Max (https://www.animemax.shop/) — completed anime merchandise e-commerce store
 - Live client project: AstroVision (https://www.astrovision.world/) — completed astrology website
 - Repository: https://github.com/Avunor-studio/website
-- Last updated: 2026-12-07
+- Last updated: 2026-12-15

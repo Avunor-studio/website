@@ -799,6 +799,338 @@ h3 {
 }
 
 /* ==========================================================================
+   IN-HOUSE PRODUCTS SHOWCASE (CLIENTBRIEF)
+   ========================================================================== */
+.product-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: clamp(28px, 4vw, 52px);
+  align-items: stretch;
+  padding: clamp(26px, 3.8vw, 48px);
+  background: var(--paper);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-lg);
+  transition: border-color 0.2s ease;
+}
+
+.product-showcase:hover {
+  border-color: var(--obsidian);
+}
+
+.product-showcase-info {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+.product-brand-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.product-identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.product-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  border: 1px solid var(--hairline);
+}
+
+.product-identity h3 {
+  margin: 2px 0 0;
+  font-size: clamp(1.7rem, 2.5vw, 2.25rem);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.product-lead {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--graphite);
+  max-width: 52ch;
+}
+
+.product-features {
+  margin: 0;
+  padding: 20px 0 0;
+  list-style: none;
+  border-top: 1px solid var(--hairline);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 20px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.product-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.product-features li::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  margin-top: 8px;
+  background: var(--obsidian);
+  flex-shrink: 0;
+}
+
+.product-specs {
+  margin: 0;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--hairline);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 20px;
+}
+
+.product-specs dt {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--graphite);
+  margin-bottom: 3px;
+}
+
+.product-specs dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--obsidian);
+  letter-spacing: -0.015em;
+}
+
+.product-actions {
+  margin-top: auto;
+  padding-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.product-preview {
+  display: flex;
+  align-items: stretch;
+  background: var(--obsidian);
+  border-radius: var(--radius-md);
+  padding: clamp(14px, 2vw, 24px);
+  border: 1px solid #1f1f1f;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.cb-window {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 10px;
+  border: 1px solid #2b2b2b;
+  overflow: hidden;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.38);
+}
+
+.cb-chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--surface-subtle);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.cb-dots {
+  display: inline-flex;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.cb-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #bdbdbd;
+  display: block;
+}
+
+.cb-url {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--graphite);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cb-version {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--obsidian);
+  color: var(--paper);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.cb-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cb-pane {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.cb-transcript {
+  border-right: 1px solid var(--hairline);
+  background: var(--surface-subtle);
+}
+
+.cb-brief {
+  background: var(--paper);
+}
+
+.cb-pane-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--obsidian);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.cb-mono {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--graphite);
+  white-space: nowrap;
+}
+
+.cb-wave {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 30px;
+  padding: 5px 8px;
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+}
+
+.cb-wave span {
+  flex: 1;
+  background: var(--obsidian);
+  border-radius: 2px;
+  opacity: 0.78;
+}
+
+.cb-line {
+  padding: 10px 11px;
+  border-radius: 6px;
+  border: 1px solid var(--hairline);
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.cb-line.is-cited {
+  border-color: var(--obsidian);
+  box-shadow: inset 3px 0 0 var(--obsidian);
+}
+
+.cb-line-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--obsidian);
+}
+
+.cb-line p,
+.cb-section p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--graphite);
+}
+
+.cb-cite {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--surface);
+  border: 1px solid var(--hairline-strong);
+  color: var(--obsidian);
+  vertical-align: baseline;
+}
+
+.cb-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.cb-section small {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--obsidian);
+}
+
+.cb-approval-bar {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 9px 11px;
+  border-radius: 6px;
+  background: var(--obsidian);
+  color: var(--paper);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.cb-approval-bar .cb-mono {
+  color: var(--silver);
+}
+
+/* ==========================================================================
    SHIPPED CLIENT PROJECTS (PURE WHITE CANVAS)
    ========================================================================== */
 .anchor-target {

@@ -2,7 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 
 const origin = 'https://www.avunorstudio.store';
-const lastmod = '2026-12-07';
+const lastmod = '2026-12-15';
 let home = readFileSync('public/index.html', 'utf8');
 const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 
@@ -271,14 +271,234 @@ for (const page of pages) {
 
   html = html.replace(/<main id="main">[\s\S]*?<\/main>/, content);
   html = html.replaceAll('href="#" class="brand"', 'href="/" class="brand"');
-  for (const anchor of ['services', 'completed-projects', 'projects', 'approach', 'faq', 'reviews']) {
+  for (const anchor of ['services', 'products', 'completed-projects', 'projects', 'approach', 'faq', 'reviews']) {
     html = html.replaceAll(`href="#${anchor}"`, `href="/#${anchor}"`);
   }
   writeFileSync('public/' + page.file, html);
 }
 
-// 1. Sitemap (four canonical HTML URLs with lastmod freshness)
-const urls = [origin + '/', ...pages.map((page) => origin + '/' + page.file)];
+// Generate dedicated Products catalog page featuring ClientBrief
+const productsPage = {
+  file: 'products.html',
+  name: 'Products',
+  title: 'Products by AVUNOR Studio | ClientBrief',
+  description:
+    'Software products designed, built, and operated by AVUNOR Studio, featuring ClientBrief — turn client calls and intake forms into source-cited project briefs and white-label client approvals.',
+  faqs: [
+    [
+      'What is ClientBrief and who is it built for?',
+      'ClientBrief (https://www.clientbrief.online/) is an in-house SaaS product built and operated by AVUNOR Studio for client-facing creative, web, and marketing agencies. It turns recorded discovery and kickoff calls into source-cited project briefs, action items, scope-change comparisons, and white-label client approvals.',
+    ],
+    [
+      'How does ClientBrief handle client approvals and privacy?',
+      'Agency admins issue 7-day revocable review links locked to an exact saved brief version under their own agency branding. Clients approve or leave section-level comments without creating an account, while recordings, raw transcripts, and internal tasks stay private inside the authenticated agency workspace.',
+    ],
+    [
+      'How much does ClientBrief cost?',
+      'Every new agency workspace starts with a 14-day free trial and 60 shared recording minutes with no credit card required. Paid Agency Workspaces are US$29 per workspace per month with 600 shared recording minutes, billed per workspace rather than per seat.',
+    ],
+    [
+      'Can AVUNOR Studio build a custom SaaS product like ClientBrief for our business?',
+      'Yes. ClientBrief reflects the same architecture, interface craft, and product discipline we bring to client engagements. Reach out to discuss your SaaS MVP or workflow software scope.',
+    ],
+  ],
+};
+
+{
+  const url = origin + '/' + productsPage.file;
+  const showcaseMatch = home.match(/<article class="product-showcase"[\s\S]*?<\/article>/)?.[0];
+  if (!showcaseMatch) throw new Error('Missing ClientBrief showcase block in public/index.html');
+  const productShowcaseForPage = showcaseMatch.replace(
+    '<a class="button button-outline" href="products.html">Product details</a>',
+    '<a class="button button-outline" href="https://www.clientbrief.online/pricing" target="_blank" rel="noopener noreferrer">View pricing</a>'
+  );
+
+  let html = home
+    .replace(/<title>[\s\S]*?<\/title>/, `<title>${escape(productsPage.title)}</title>`)
+    .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${escape(productsPage.description)}">`)
+    .replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${url}">`)
+    .replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${escape(productsPage.title)}">`)
+    .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${escape(productsPage.description)}">`)
+    .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${url}">`)
+    .replace(/<meta name="twitter:title" content="[^"]*">/, `<meta name="twitter:title" content="${escape(productsPage.title)}">`)
+    .replace(/<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="${escape(productsPage.description)}">`)
+    .replace(/\s*<script src="reviews\.js" defer><\/script>/, '');
+
+  const graph = JSON.parse(home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  graph['@graph'] = graph['@graph'].filter((item) => item['@type'] !== 'FAQPage');
+  const webPage = graph['@graph'].find((item) => item['@type'] === 'WebPage');
+  Object.assign(webPage, {
+    '@id': url + '#webpage',
+    url,
+    name: productsPage.title,
+    description: productsPage.description,
+    dateModified: lastmod,
+    mainEntity: { '@id': origin + '/#clientbrief' },
+    breadcrumb: { '@id': url + '#breadcrumb' },
+    speakable: {
+      '@type': 'SpeakableSpecification',
+      cssSelector: ['.service-detail-hero h1', '.service-lead', '.faq-list summary', '.faq-list details p'],
+    },
+  });
+  graph['@graph'].push(
+    {
+      '@type': 'BreadcrumbList',
+      '@id': url + '#breadcrumb',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: origin + '/' },
+        { '@type': 'ListItem', position: 2, name: productsPage.name, item: url },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': url + '#faq',
+      mainEntity: productsPage.faqs.map(([question, answer]) => ({
+        '@type': 'Question',
+        name: question,
+        acceptedAnswer: { '@type': 'Answer', text: answer },
+      })),
+    }
+  );
+
+  html = html.replace(
+    /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
+    `<script type="application/ld+json">${JSON.stringify(graph)}</script>`
+  );
+
+  const productsContent = `<main id="main" class="service-detail">
+    <section class="service-detail-hero">
+      <div class="wrap">
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Products</span>
+        </nav>
+        <div class="hero-copy">
+          <p class="hero-kicker"><span class="hero-kicker-dot" aria-hidden="true"></span>In-house software by AVUNOR Studio</p>
+          <h1>Software products built and operated by AVUNOR Studio.</h1>
+          <p class="service-lead">Alongside custom client builds, we design, engineer, and run our own focused SaaS tools built around real operational workflows.</p>
+          <div class="hero-actions">
+            <a class="button" href="https://www.clientbrief.online/" target="_blank" rel="noopener noreferrer">Open ClientBrief <span aria-hidden="true">↗</span></a>
+            <a class="button button-outline" href="#contact">Build a custom SaaS with us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="clientbrief" class="section band-surface" aria-labelledby="clientbrief-page-heading">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <h2 id="clientbrief-page-heading">ClientBrief</h2>
+            <p class="section-intro">Post-meeting workspace for creative, web, and marketing agencies. Live at clientbrief.online.</p>
+          </div>
+          <a class="section-meta-link" href="https://www.clientbrief.online/how-it-works" target="_blank" rel="noopener noreferrer">See how it works ↗</a>
+        </div>
+        ${productShowcaseForPage}
+      </div>
+    </section>
+
+    <section class="section band-dark" aria-labelledby="cb-capabilities-heading">
+      <div class="wrap">
+        <div class="section-header">
+          <h2 id="cb-capabilities-heading">Designed for agency handoffs, not raw meeting dumps.</h2>
+          <p class="section-intro">Every requirement links back to an exact transcript timestamp or intake answer, and clients only see explicitly shared versions.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <h3>Transcription &amp; verification</h3>
+            <p>Upload MP3, WAV, M4A, MP4, or WebM calls up to 250 MB and 60 minutes with fixed English or automatic multi-language detection. Review speakers and jump to exact timestamps before generating outputs.</p>
+          </article>
+          <article class="service-card">
+            <h3>Source-cited briefs &amp; scope tracking</h3>
+            <p>Generate editable project briefs, decisions, action items, and follow-up drafts using custom agency templates. Diff saved versions, search project memory, and compare later calls against approved baselines.</p>
+          </article>
+          <article class="service-card">
+            <h3>White-label approvals &amp; exports</h3>
+            <p>Share 7-day revocable links under your agency name, logo, and accent color. Collect section-level client comments and sign-offs without requiring client accounts, then export Branded Brief PDFs, Change Order PDFs, Markdown, CSV, or TXT.</p>
+          </article>
+        </div>
+
+        <div class="scope-matrix-wrap">
+          <div class="scope-matrix-head">
+            <h3>ClientBrief plans &amp; workspace limits</h3>
+            <p>Billed per agency workspace rather than per seat.</p>
+          </div>
+          <div class="table-scroll">
+            <table class="scope-table">
+              <thead>
+                <tr>
+                  <th scope="col">Plan</th>
+                  <th scope="col">Price</th>
+                  <th scope="col">Recording allowance</th>
+                  <th scope="col">Included</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Free trial</th>
+                  <td data-label="Price">US$0 for 14 days (no card required)</td>
+                  <td data-label="Recording allowance">60 shared minutes across the workspace</td>
+                  <td data-label="Included">Full workflow: multi-language transcription, cited briefs, version diffs, custom templates, 7-day white-label approval links, and exports.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Agency Workspace</th>
+                  <td data-label="Price">US$29 per workspace / month</td>
+                  <td data-label="Recording allowance">600 shared minutes per monthly term</td>
+                  <td data-label="Included">Multiple agency seats, white-label portals, Branded Brief &amp; Change Order PDFs, project memory search, and scope-change tracking.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="cb-workflow-heading">
+      <div class="wrap">
+        <div class="section-header">
+          <h2 id="cb-workflow-heading">From discovery recording to signed-off brief.</h2>
+          <p class="section-intro">Four checkpoints keep internal review separate from client-visible deliverables.</p>
+        </div>
+        <ol class="steps" data-process-grid>
+          <li class="step-card" data-process-step><span class="step-number">01</span><h3>Upload or collect intake</h3><p>Add a recorded client call up to 250 MB / 60 minutes alongside optional pre-call client intake answers.</p></li>
+          <li class="step-card" data-process-step><span class="step-number">02</span><h3>Verify transcript</h3><p>Search speakers and phrases, play audio from any cited timestamp, and save speaker or wording fixes first.</p></li>
+          <li class="step-card" data-process-step><span class="step-number">03</span><h3>Draft &amp; diff versions</h3><p>Generate source-cited briefs from agency templates, edit internally, and inspect inline diffs across immutable versions.</p></li>
+          <li class="step-card" data-process-step><span class="step-number">04</span><h3>Approve &amp; export</h3><p>Share a 7-day revocable white-label link for section comments and client approval, then export branded PDFs.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section band-surface" id="product-faq">
+      <div class="wrap">
+        <div class="section-header">
+          <h2>Common questions about ClientBrief.</h2>
+          <p class="section-intro">Direct answers on workflow, client privacy, pricing, and custom SaaS builds.</p>
+        </div>
+        <div class="faq-list">
+          ${productsPage.faqs
+            .map(
+              ([question, answer], idx) =>
+                `<details${idx === 0 ? ' open' : ''}><summary>${question}</summary><p>${answer}</p></details>`
+            )
+            .join('')}
+        </div>
+      </div>
+    </section>
+
+    ${contact}
+  </main>`;
+
+  html = html.replace(/<main id="main">[\s\S]*?<\/main>/, productsContent);
+  html = html.replaceAll('href="#" class="brand"', 'href="/" class="brand"');
+  for (const anchor of ['services', 'products', 'completed-projects', 'projects', 'approach', 'faq', 'reviews']) {
+    html = html.replaceAll(`href="#${anchor}"`, anchor === 'products' ? 'href="#clientbrief"' : `href="/#${anchor}"`);
+  }
+  writeFileSync('public/' + productsPage.file, html);
+}
+
+// 1. Sitemap (five canonical HTML URLs with lastmod freshness)
+const urls = [origin + '/', ...pages.map((page) => origin + '/' + page.file), origin + '/' + productsPage.file];
 writeFileSync(
   'public/sitemap.xml',
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
@@ -320,6 +540,10 @@ ${page.offerings.map(([title, desc]) => `- **${title}**: ${desc}`).join('\n')}
   )
   .join('\n\n')}
 
+## Studio Products
+
+- **ClientBrief** (Live, Built & Operated by AVUNOR Studio): Post-meeting SaaS workspace for creative, web, and marketing agencies that turns recorded client calls and intake forms into source-cited project briefs, version diffs, scope-change comparisons, and 7-day revocable white-label client approvals — https://www.clientbrief.online/ (Overview: ${origin}/products.html)
+
 ## Shipped Client Work
 
 - **Anime Max** (Completed, Live): E-commerce store for anime merchandise, figurines, and collectibles — https://www.animemax.shop/
@@ -344,6 +568,7 @@ const llmsTxt = `# AVUNOR Studio
 - [Website Development](${origin}/website-development.html): Custom business websites, landing pages, and responsive web development worldwide.
 - [Mobile App Development](${origin}/mobile-app-development.html): iOS and Android product design, booking and service apps, and focused first releases.
 - [SaaS Development](${origin}/saas-development.html): MVP product development, operational dashboards, and workflow iteration.
+- [Studio Products](${origin}/products.html): In-house software built and operated by AVUNOR Studio, featuring ClientBrief (https://www.clientbrief.online/).
 
 ## Machine-Readable Resources
 
@@ -358,6 +583,7 @@ const llmsTxt = `# AVUNOR Studio
 - Area served: Worldwide
 - Email: ${business.email || 'avunorstudio@gmail.com'}
 - Phone / WhatsApp: ${business.whatsapp || '+91 94420 41516'}
+- In-house SaaS product: ClientBrief (https://www.clientbrief.online/) — post-meeting workspace for agencies turning calls and intake into source-cited briefs and client approvals
 - Live client project: Anime Max (https://www.animemax.shop/) — completed anime merchandise e-commerce store
 - Live client project: AstroVision (https://www.astrovision.world/) — completed astrology website
 - Repository: https://github.com/Avunor-studio/website
@@ -419,4 +645,4 @@ const aiCatalog = {
 };
 writeFileSync('public/.well-known/ai-catalog.json', JSON.stringify(aiCatalog, null, 2) + '\n');
 
-console.log('Generated three service pages, four-page sitemap, llms.txt, llms-full.txt, services.md, and .well-known/ai-catalog.json.');
+console.log('Generated three service pages, products page, five-page sitemap, llms.txt, llms-full.txt, services.md, and .well-known/ai-catalog.json.');

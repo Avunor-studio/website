@@ -7,7 +7,7 @@
 - WhatsApp / Phone: +91 94420 41516
 - GitHub: https://github.com/Avunor-studio/website
 - Area served: Worldwide (remote collaboration)
-- Last updated: 2026-12-07
+- Last updated: 2026-12-15
 
 ## Core Services
 
@@ -53,6 +53,10 @@ Build software around a problem worth solving. AVUNOR offers SaaS product design
 
 **How to prepare:** Share the customer problem, intended users, essential workflows, business rules, and any existing product or prototype. Requirements for data, user access, and integrations should be discussed early so the scope is clear.
 
+## Studio Products
+
+- **ClientBrief** (Live, Built & Operated by AVUNOR Studio): Post-meeting SaaS workspace for creative, web, and marketing agencies that turns recorded client calls and intake forms into source-cited project briefs, version diffs, scope-change comparisons, and 7-day revocable white-label client approvals — https://www.clientbrief.online/ (Overview: https://www.avunorstudio.store/products.html)
+
 ## Shipped Client Work
 
 - **Anime Max** (Completed, Live): E-commerce store for anime merchandise, figurines, and collectibles — https://www.animemax.shop/
@@ -78,6 +82,10 @@ AVUNOR Studio quotes every project from a written scope agreed during discovery 
 
 AVUNOR Studio provides three core services for startups and businesses worldwide: custom website development (business sites, landing pages, and e-commerce storefronts), mobile app development (iOS and Android product journeys and booking apps), and SaaS development (MVPs, operational dashboards, and focused workflow software).
 
+### Does AVUNOR Studio build its own products?
+
+Yes. Alongside custom client work, AVUNOR Studio builds and operates ClientBrief (https://www.clientbrief.online/), a post-meeting SaaS workspace for agencies that turns recorded client calls and intake forms into source-cited project briefs, version diffs, scope-change comparisons, and white-label client approvals.
+
 ### Does AVUNOR Studio work with clients worldwide?
 
 Yes. AVUNOR Studio works remotely with startups and small businesses worldwide. Communication cadence, milestone reviews, and handover steps are agreed upon during project scoping before development begins.
@@ -88,7 +96,7 @@ Every project is quoted from an agreed written scope rather than a fixed one-siz
 
 ### What real projects has AVUNOR Studio built?
 
-AVUNOR Studio built and launched Anime Max (https://www.animemax.shop/), a live e-commerce store for anime merchandise, figurines, and collectibles, and AstroVision (https://www.astrovision.world/), a completed and live astrology website. Separate concept explorations on this site are explicitly labelled as illustrative.
+AVUNOR Studio built and launched Anime Max (https://www.animemax.shop/), a live e-commerce store for anime merchandise, figurines, and collectibles, and AstroVision (https://www.astrovision.world/), a completed and live astrology website, as well as its in-house SaaS product ClientBrief (https://www.clientbrief.online/). Separate concept explorations on this site are explicitly labelled as illustrative.
 
 ### Can AVUNOR build a focused MVP before a full product?
 

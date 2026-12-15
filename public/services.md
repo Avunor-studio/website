@@ -7,7 +7,7 @@
 - WhatsApp / Phone: +91 94420 41516
 - GitHub: https://github.com/Avunor-studio/website
 - Area served: Worldwide (remote collaboration)
-- Last updated: 2026-12-07
+- Last updated: 2026-12-15
 
 ## Core Services
 
@@ -52,6 +52,10 @@ Build software around a problem worth solving. AVUNOR offers SaaS product design
 - **Product iteration**: Use feedback from an existing version to decide what to improve next. We review usability issues, workflow changes, and additional features before defining the next development scope.
 
 **How to prepare:** Share the customer problem, intended users, essential workflows, business rules, and any existing product or prototype. Requirements for data, user access, and integrations should be discussed early so the scope is clear.
+
+## Studio Products
+
+- **ClientBrief** (Live, Built & Operated by AVUNOR Studio): Post-meeting SaaS workspace for creative, web, and marketing agencies that turns recorded client calls and intake forms into source-cited project briefs, version diffs, scope-change comparisons, and 7-day revocable white-label client approvals — https://www.clientbrief.online/ (Overview: https://www.avunorstudio.store/products.html)
 
 ## Shipped Client Work
 

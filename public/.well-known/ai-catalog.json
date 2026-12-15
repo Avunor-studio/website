@@ -3,7 +3,7 @@
   "name": "AVUNOR Studio",
   "url": "https://www.avunorstudio.store/",
   "description": "Custom website development, mobile app development, and SaaS development studio serving clients worldwide.",
-  "updated": "2026-12-07",
+  "updated": "2026-12-15",
   "contact": {
     "email": "avunorstudio@gmail.com",
     "telephone": "+919442041516"
@@ -45,6 +45,10 @@
     },
     {
       "url": "https://www.avunorstudio.store/saas-development.html",
+      "media_type": "text/html"
+    },
+    {
+      "url": "https://www.avunorstudio.store/products.html",
       "media_type": "text/html"
     }
   ]
