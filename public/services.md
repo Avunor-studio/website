@@ -1,13 +1,15 @@
 # AVUNOR Studio — Services & Scoping Guide
 
-> AVUNOR Studio ("Your vision. Built.") is a software design and engineering studio serving startups and businesses worldwide. We design and build custom websites, iOS and Android mobile apps, and focused SaaS products.
+> AVUNOR Studio ("Your vision. Built.") is a design and marketing studio founded by Sai Sharaan serving startups and businesses worldwide. We design and build custom websites, iOS and Android mobile apps, and focused SaaS MVPs from written scope to launch.
 
 - Canonical website: https://www.avunorstudio.store/
+- Disambiguation: Independent studio based in India (avunorstudio.store); unrelated to avunor.com (Taiwan) and Avinor (Norway).
 - Email: avunorstudio@gmail.com
 - WhatsApp / Phone: +91 94420 41516
-- GitHub: https://github.com/Avunor-studio/website
+- GitHub: https://github.com/Avunor-studio
+- Repository: https://github.com/Avunor-studio/website
 - Area served: Worldwide (remote collaboration)
-- Last updated: 2026-12-15
+- Last updated: 2026-12-23
 
 ## Core Services
 

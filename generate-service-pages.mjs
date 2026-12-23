@@ -2,7 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 
 const origin = 'https://www.avunorstudio.store';
-const lastmod = '2026-12-15';
+const lastmod = '2026-12-23';
 let home = readFileSync('public/index.html', 'utf8');
 const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 
@@ -158,7 +158,7 @@ for (const page of pages) {
       '@type': 'BreadcrumbList',
       '@id': url + '#breadcrumb',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: origin + '/' },
+        { '@type': 'ListItem', position: 1, name: 'AVUNOR Studio', item: origin + '/' },
         { '@type': 'ListItem', position: 2, name: page.name, item: url },
       ],
     },
@@ -188,7 +188,7 @@ for (const page of pages) {
     <section class="service-detail-hero">
       <div class="wrap">
         <nav class="breadcrumb-nav" aria-label="Breadcrumb">
-          <a href="/">Home</a>
+          <a href="/">AVUNOR Studio</a>
           <span aria-hidden="true">/</span>
           <span aria-current="page">${page.name}</span>
         </nav>
@@ -345,7 +345,7 @@ const productsPage = {
       '@type': 'BreadcrumbList',
       '@id': url + '#breadcrumb',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: origin + '/' },
+        { '@type': 'ListItem', position: 1, name: 'AVUNOR Studio', item: origin + '/' },
         { '@type': 'ListItem', position: 2, name: productsPage.name, item: url },
       ],
     },
@@ -369,7 +369,7 @@ const productsPage = {
     <section class="service-detail-hero">
       <div class="wrap">
         <nav class="breadcrumb-nav" aria-label="Breadcrumb">
-          <a href="/">Home</a>
+          <a href="/">AVUNOR Studio</a>
           <span aria-hidden="true">/</span>
           <span aria-current="page">Products</span>
         </nav>
@@ -509,12 +509,14 @@ writeFileSync(
 // 2. Machine-readable /services.md (Markdown mirror for AI agents & content negotiation)
 const servicesMd = `# AVUNOR Studio — Services & Scoping Guide
 
-> AVUNOR Studio ("Your vision. Built.") is a software design and engineering studio serving startups and businesses worldwide. We design and build custom websites, iOS and Android mobile apps, and focused SaaS products.
+> AVUNOR Studio ("Your vision. Built.") is a design and marketing studio founded by Sai Sharaan serving startups and businesses worldwide. We design and build custom websites, iOS and Android mobile apps, and focused SaaS MVPs from written scope to launch.
 
 - Canonical website: ${origin}/
+- Disambiguation: Independent studio based in India (avunorstudio.store); unrelated to avunor.com (Taiwan) and Avinor (Norway).
 - Email: ${business.email || 'avunorstudio@gmail.com'}
 - WhatsApp / Phone: ${business.whatsapp || '+91 94420 41516'}
-- GitHub: https://github.com/Avunor-studio/website
+- GitHub: https://github.com/Avunor-studio
+- Repository: https://github.com/Avunor-studio/website
 - Area served: Worldwide (remote collaboration)
 - Last updated: ${lastmod}
 
@@ -560,7 +562,7 @@ writeFileSync('public/services.md', servicesMd);
 // 3. /llms.txt (llmstxt.org compliant directory for AI systems)
 const llmsTxt = `# AVUNOR Studio
 
-> AVUNOR Studio is a software design and engineering studio building custom websites, iOS and Android mobile apps, and SaaS products for startups and businesses worldwide. Tagline: "Your vision. Built."
+> AVUNOR Studio is a design and marketing studio building custom websites, iOS and Android mobile apps, and focused SaaS MVPs from written scope to launch. Tagline: "Your vision. Built."
 
 ## Primary Pages
 
@@ -580,12 +582,14 @@ const llmsTxt = `# AVUNOR Studio
 ## Verified Business Facts
 
 - Name: AVUNOR Studio (also known as AVUNOR)
+- Disambiguation: Independent design and marketing studio founded by Sai Sharaan in India (avunorstudio.store); unrelated to avunor.com (Taiwan) and Avinor (Norway).
 - Area served: Worldwide
 - Email: ${business.email || 'avunorstudio@gmail.com'}
 - Phone / WhatsApp: ${business.whatsapp || '+91 94420 41516'}
 - In-house SaaS product: ClientBrief (https://www.clientbrief.online/) — post-meeting workspace for agencies turning calls and intake into source-cited briefs and client approvals
 - Live client project: Anime Max (https://www.animemax.shop/) — completed anime merchandise e-commerce store
 - Live client project: AstroVision (https://www.astrovision.world/) — completed astrology website
+- GitHub: https://github.com/Avunor-studio
 - Repository: https://github.com/Avunor-studio/website
 - Last updated: ${lastmod}
 `;
@@ -629,7 +633,7 @@ const aiCatalog = {
   schema_version: '0.1',
   name: 'AVUNOR Studio',
   url: origin + '/',
-  description: 'Custom website development, mobile app development, and SaaS development studio serving clients worldwide.',
+  description: 'Design and marketing studio building custom websites, mobile apps, and SaaS MVPs from written scope to launch for startups and businesses worldwide.',
   updated: lastmod,
   contact: {
     email: business.email || 'avunorstudio@gmail.com',
