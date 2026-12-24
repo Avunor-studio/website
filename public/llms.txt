@@ -24,9 +24,9 @@
 - Area served: Worldwide
 - Email: avunorstudio@gmail.com
 - Phone / WhatsApp: +91 94420 41516
-- In-house SaaS product: ClientBrief (https://www.clientbrief.online/) — post-meeting workspace for agencies turning calls and intake into source-cited briefs and client approvals
+- In-house SaaS product: ClientBrief (https://www.clientbrief.online/) — workspace for solo freelancers that turns calls and intake into source-cited briefs and client approvals. Teams can use an Agency workspace on the same product
 - Live client project: Anime Max (https://www.animemax.shop/) — completed anime merchandise e-commerce store
 - Live client project: AstroVision (https://www.astrovision.world/) — completed astrology website
 - GitHub: https://github.com/Avunor-studio
 - Repository: https://github.com/Avunor-studio/website
-- Last updated: 2026-12-23
+- Last updated: 2026-12-24

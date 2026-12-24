@@ -9,7 +9,7 @@
 - GitHub: https://github.com/Avunor-studio
 - Repository: https://github.com/Avunor-studio/website
 - Area served: Worldwide (remote collaboration)
-- Last updated: 2026-12-23
+- Last updated: 2026-12-24
 
 ## Core Services
 
@@ -57,7 +57,7 @@ Build software around a problem worth solving. AVUNOR offers SaaS product design
 
 ## Studio Products
 
-- **ClientBrief** (Live, Built & Operated by AVUNOR Studio): Post-meeting SaaS workspace for creative, web, and marketing agencies that turns recorded client calls and intake forms into source-cited project briefs, version diffs, scope-change comparisons, and 7-day revocable white-label client approvals — https://www.clientbrief.online/ (Overview: https://www.avunorstudio.store/products.html)
+- **ClientBrief** (Live, Built & Operated by AVUNOR Studio): Workspace for solo freelancers that turns recorded client calls and intake forms into source-cited project briefs, version diffs, scope-change comparisons, and client approvals. A team can use an Agency workspace on the same product — https://www.clientbrief.online/ (Overview: https://www.avunorstudio.store/products.html)
 
 ## Shipped Client Work
 
@@ -86,7 +86,7 @@ AVUNOR Studio provides three core services for startups and businesses worldwide
 
 ### Does AVUNOR Studio build its own products?
 
-Yes. Alongside custom client work, AVUNOR Studio builds and operates ClientBrief (https://www.clientbrief.online/), a post-meeting SaaS workspace for agencies that turns recorded client calls and intake forms into source-cited project briefs, version diffs, scope-change comparisons, and white-label client approvals.
+Yes. Alongside custom client work, AVUNOR Studio builds and operates ClientBrief (https://www.clientbrief.online/), a workspace for solo freelancers that turns recorded client calls and intake forms into source-cited project briefs, version diffs, scope-change comparisons, and client approvals. A team can use an Agency workspace on the same product.
 
 ### Does AVUNOR Studio work with clients worldwide?
 

@@ -2,7 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 
 const origin = 'https://www.avunorstudio.store';
-const lastmod = '2026-12-23';
+const lastmod = '2026-12-24';
 let home = readFileSync('public/index.html', 'utf8');
 const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 
@@ -283,19 +283,19 @@ const productsPage = {
   name: 'Products',
   title: 'Products by AVUNOR Studio | ClientBrief',
   description:
-    'Software products designed, built, and operated by AVUNOR Studio, featuring ClientBrief — turn client calls and intake forms into source-cited project briefs and white-label client approvals.',
+    'Software products designed, built, and operated by AVUNOR Studio, featuring ClientBrief for solo freelancers — turn client calls and intake forms into source-cited project briefs and client approvals.',
   faqs: [
     [
       'What is ClientBrief and who is it built for?',
-      'ClientBrief (https://www.clientbrief.online/) is an in-house SaaS product built and operated by AVUNOR Studio for client-facing creative, web, and marketing agencies. It turns recorded discovery and kickoff calls into source-cited project briefs, action items, scope-change comparisons, and white-label client approvals.',
+      'ClientBrief (https://www.clientbrief.online/) is an in-house SaaS product built and operated by AVUNOR Studio for solo freelancers. It turns a recorded discovery or kickoff call into a source-cited project brief the client can approve. A team can use an Agency workspace on the same product.',
     ],
     [
       'How does ClientBrief handle client approvals and privacy?',
-      'Agency admins issue 7-day revocable review links locked to an exact saved brief version under their own agency branding. Clients approve or leave section-level comments without creating an account, while recordings, raw transcripts, and internal tasks stay private inside the authenticated agency workspace.',
+      'The workspace owner shares a 7-day revocable review link locked to one saved brief version, with their name, logo, and accent color. Clients approve or leave section-level comments without creating an account. Recordings, full transcripts, and internal tasks stay in the workspace.',
     ],
     [
       'How much does ClientBrief cost?',
-      'Every new agency workspace starts with a 14-day free trial and 60 shared recording minutes with no credit card required. Paid Agency Workspaces are US$29 per workspace per month with 600 shared recording minutes, billed per workspace rather than per seat.',
+      'A new workspace starts with a 14-day free trial and 60 recording minutes, with no card required. Solo is US$12 per month for one owner and 200 minutes. Agency is US$29 per workspace per month for a shared team and 600 minutes.',
     ],
     [
       'Can AVUNOR Studio build a custom SaaS product like ClientBrief for our business?',
@@ -390,7 +390,7 @@ const productsPage = {
         <div class="section-header">
           <div>
             <h2 id="clientbrief-page-heading">ClientBrief</h2>
-            <p class="section-intro">Post-meeting workspace for creative, web, and marketing agencies. Live at clientbrief.online.</p>
+            <p class="section-intro">A workspace for solo freelancers. A team can upgrade the same workspace to Agency. Live at clientbrief.online.</p>
           </div>
           <a class="section-meta-link" href="https://www.clientbrief.online/how-it-works" target="_blank" rel="noopener noreferrer">See how it works ↗</a>
         </div>
@@ -401,7 +401,7 @@ const productsPage = {
     <section class="section band-dark" aria-labelledby="cb-capabilities-heading">
       <div class="wrap">
         <div class="section-header">
-          <h2 id="cb-capabilities-heading">Designed for agency handoffs, not raw meeting dumps.</h2>
+          <h2 id="cb-capabilities-heading">Designed for a freelancer’s client handoff, not a raw meeting dump.</h2>
           <p class="section-intro">Every requirement links back to an exact transcript timestamp or intake answer, and clients only see explicitly shared versions.</p>
         </div>
         <div class="service-grid">
@@ -411,18 +411,18 @@ const productsPage = {
           </article>
           <article class="service-card">
             <h3>Source-cited briefs &amp; scope tracking</h3>
-            <p>Generate editable project briefs, decisions, action items, and follow-up drafts using custom agency templates. Diff saved versions, search project memory, and compare later calls against approved baselines.</p>
+            <p>Generate editable project briefs, decisions, action items, and follow-up drafts from a specialty template. Diff saved versions, search project memory, and compare later calls against approved baselines.</p>
           </article>
           <article class="service-card">
             <h3>White-label approvals &amp; exports</h3>
-            <p>Share 7-day revocable links under your agency name, logo, and accent color. Collect section-level client comments and sign-offs without requiring client accounts, then export Branded Brief PDFs, Change Order PDFs, Markdown, CSV, or TXT.</p>
+            <p>Share 7-day revocable links under your name, logo, and accent color. Collect section-level client comments and sign-offs without requiring client accounts, then export Branded Brief PDFs, Change Order PDFs, Markdown, CSV, or TXT.</p>
           </article>
         </div>
 
         <div class="scope-matrix-wrap">
           <div class="scope-matrix-head">
             <h3>ClientBrief plans &amp; workspace limits</h3>
-            <p>Billed per agency workspace rather than per seat.</p>
+            <p>Solo is one owner. Agency is a shared workspace, not a per-seat fee.</p>
           </div>
           <div class="table-scroll">
             <table class="scope-table">
@@ -440,6 +440,12 @@ const productsPage = {
                   <td data-label="Price">US$0 for 14 days (no card required)</td>
                   <td data-label="Recording allowance">60 shared minutes across the workspace</td>
                   <td data-label="Included">Full workflow: multi-language transcription, cited briefs, version diffs, custom templates, 7-day white-label approval links, and exports.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Solo</th>
+                  <td data-label="Price">US$12 / month</td>
+                  <td data-label="Recording allowance">200 minutes per monthly term</td>
+                  <td data-label="Included">One owner, specialty templates, cited briefs, client approval links, and Change Order PDFs.</td>
                 </tr>
                 <tr>
                   <th scope="row">Agency Workspace</th>
@@ -463,7 +469,7 @@ const productsPage = {
         <ol class="steps" data-process-grid>
           <li class="step-card" data-process-step><span class="step-number">01</span><h3>Upload or collect intake</h3><p>Add a recorded client call up to 250 MB / 60 minutes alongside optional pre-call client intake answers.</p></li>
           <li class="step-card" data-process-step><span class="step-number">02</span><h3>Verify transcript</h3><p>Search speakers and phrases, play audio from any cited timestamp, and save speaker or wording fixes first.</p></li>
-          <li class="step-card" data-process-step><span class="step-number">03</span><h3>Draft &amp; diff versions</h3><p>Generate source-cited briefs from agency templates, edit internally, and inspect inline diffs across immutable versions.</p></li>
+          <li class="step-card" data-process-step><span class="step-number">03</span><h3>Draft &amp; diff versions</h3><p>Generate source-cited briefs from a template, edit them before sharing, and inspect inline diffs across saved versions.</p></li>
           <li class="step-card" data-process-step><span class="step-number">04</span><h3>Approve &amp; export</h3><p>Share a 7-day revocable white-label link for section comments and client approval, then export branded PDFs.</p></li>
         </ol>
       </div>
@@ -544,7 +550,7 @@ ${page.offerings.map(([title, desc]) => `- **${title}**: ${desc}`).join('\n')}
 
 ## Studio Products
 
-- **ClientBrief** (Live, Built & Operated by AVUNOR Studio): Post-meeting SaaS workspace for creative, web, and marketing agencies that turns recorded client calls and intake forms into source-cited project briefs, version diffs, scope-change comparisons, and 7-day revocable white-label client approvals — https://www.clientbrief.online/ (Overview: ${origin}/products.html)
+- **ClientBrief** (Live, Built & Operated by AVUNOR Studio): Workspace for solo freelancers that turns recorded client calls and intake forms into source-cited project briefs, version diffs, scope-change comparisons, and client approvals. A team can use an Agency workspace on the same product — https://www.clientbrief.online/ (Overview: ${origin}/products.html)
 
 ## Shipped Client Work
 
@@ -586,7 +592,7 @@ const llmsTxt = `# AVUNOR Studio
 - Area served: Worldwide
 - Email: ${business.email || 'avunorstudio@gmail.com'}
 - Phone / WhatsApp: ${business.whatsapp || '+91 94420 41516'}
-- In-house SaaS product: ClientBrief (https://www.clientbrief.online/) — post-meeting workspace for agencies turning calls and intake into source-cited briefs and client approvals
+- In-house SaaS product: ClientBrief (https://www.clientbrief.online/) — workspace for solo freelancers that turns calls and intake into source-cited briefs and client approvals. Teams can use an Agency workspace on the same product
 - Live client project: Anime Max (https://www.animemax.shop/) — completed anime merchandise e-commerce store
 - Live client project: AstroVision (https://www.astrovision.world/) — completed astrology website
 - GitHub: https://github.com/Avunor-studio
