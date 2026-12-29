@@ -63,6 +63,7 @@ Build software around a problem worth solving. AVUNOR offers SaaS product design
 
 - **Anime Max** (Completed, Live): E-commerce store for anime merchandise, figurines, and collectibles — https://www.animemax.shop/
 - **AstroVision** (Completed, Live): Custom astrology website — https://www.astrovision.world/
+- **SSM Transport** (Completed, Live): Tipper transport and building materials supply website — https://ssm-transport.in/
 
 Note: Concept explorations shown on the homepage (Form Studio, Dayly, Pulse) are illustrative design studies and are explicitly labelled separately from client work.
 

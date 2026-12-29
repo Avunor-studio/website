@@ -556,6 +556,7 @@ ${page.offerings.map(([title, desc]) => `- **${title}**: ${desc}`).join('\n')}
 
 - **Anime Max** (Completed, Live): E-commerce store for anime merchandise, figurines, and collectibles — https://www.animemax.shop/
 - **AstroVision** (Completed, Live): Custom astrology website — https://www.astrovision.world/
+- **SSM Transport** (Completed, Live): Tipper transport and building materials supply website — https://ssm-transport.in/
 
 Note: Concept explorations shown on the homepage (Form Studio, Dayly, Pulse) are illustrative design studies and are explicitly labelled separately from client work.
 
@@ -595,6 +596,7 @@ const llmsTxt = `# AVUNOR Studio
 - In-house SaaS product: ClientBrief (https://www.clientbrief.online/) — workspace for solo freelancers that turns calls and intake into source-cited briefs and client approvals. Teams can use an Agency workspace on the same product
 - Live client project: Anime Max (https://www.animemax.shop/) — completed anime merchandise e-commerce store
 - Live client project: AstroVision (https://www.astrovision.world/) — completed astrology website
+- Live client project: SSM Transport (https://ssm-transport.in/) — completed tipper transport and building materials supply website
 - GitHub: https://github.com/Avunor-studio
 - Repository: https://github.com/Avunor-studio/website
 - Last updated: ${lastmod}

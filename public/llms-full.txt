@@ -63,6 +63,7 @@ Build software around a problem worth solving. AVUNOR offers SaaS product design
 
 - **Anime Max** (Completed, Live): E-commerce store for anime merchandise, figurines, and collectibles — https://www.animemax.shop/
 - **AstroVision** (Completed, Live): Custom astrology website — https://www.astrovision.world/
+- **SSM Transport** (Completed, Live): Tipper transport and building materials supply website — https://ssm-transport.in/
 
 Note: Concept explorations shown on the homepage (Form Studio, Dayly, Pulse) are illustrative design studies and are explicitly labelled separately from client work.
 
@@ -98,7 +99,7 @@ Every project is quoted from an agreed written scope rather than a fixed one-siz
 
 ### What real projects has AVUNOR Studio built?
 
-AVUNOR Studio built and launched Anime Max (https://www.animemax.shop/), a live e-commerce store for anime merchandise, figurines, and collectibles, and AstroVision (https://www.astrovision.world/), a completed and live astrology website, as well as its in-house SaaS product ClientBrief (https://www.clientbrief.online/). Separate concept explorations on this site are explicitly labelled as illustrative.
+AVUNOR Studio built and launched Anime Max (https://www.animemax.shop/), a live e-commerce store for anime merchandise, figurines, and collectibles, AstroVision (https://www.astrovision.world/), a completed and live astrology website, and SSM Transport (https://ssm-transport.in/), a live tipper transport and building materials supply website, as well as its in-house SaaS product ClientBrief (https://www.clientbrief.online/). Separate concept explorations on this site are explicitly labelled as illustrative.
 
 ### Can AVUNOR build a focused MVP before a full product?
 
