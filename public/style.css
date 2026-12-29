@@ -1163,10 +1163,10 @@ h3 {
 
 .client-project-top {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
 }
 
 .project-category {
@@ -1174,12 +1174,15 @@ h3 {
   font-size: 13px;
   font-weight: 500;
   color: var(--graphite);
+  min-width: 0;
 }
 
 .project-status {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  flex-shrink: 0;
+  white-space: nowrap;
   padding: 6px 12px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--hairline-strong);
